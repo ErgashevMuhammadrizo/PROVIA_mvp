@@ -37,15 +37,25 @@ TEMPLATES = [{
         "django.contrib.messages.context_processors.messages", "provia.i18n.context",
     ]},
 }]
-DATABASES = {"default": {
-    "ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "provia.sqlite3",
-    "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"},
-}}
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": os.getenv("SQLITE_PATH", str(BASE_DIR / "provia.sqlite3")),
+        "OPTIONS": {
+            "timeout": 20,
+            "transaction_mode": "IMMEDIATE",
+        },
+    }
+}
+
 if os.getenv("PGDATABASE"):
     DATABASES["default"] = {
-        "ENGINE": "django.db.backends.postgresql", "NAME": os.environ["PGDATABASE"],
-        "USER": os.getenv("PGUSER"), "PASSWORD": os.getenv("PGPASSWORD"),
-        "HOST": os.getenv("PGHOST", "127.0.0.1"), "PORT": os.getenv("PGPORT", "5432"),
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ["PGDATABASE"],
+        "USER": os.getenv("PGUSER"),
+        "PASSWORD": os.getenv("PGPASSWORD"),
+        "HOST": os.getenv("PGHOST", "127.0.0.1"),
+        "PORT": os.getenv("PGPORT", "5432"),
     }
 
 AUTH_PASSWORD_VALIDATORS = [{"NAME": "django.contrib.auth.password_validation." + name} for name in (
