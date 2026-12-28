@@ -1,0 +1,367 @@
+new|Yangi ish yaratish|Создать работу|Create a new project
+step1copy|Prezentatsiya, referat, mustaqil ish, test yoki krossvorddan boshlang.|Начните с презентации, реферата, самостоятельной работы, теста или кроссворда.|Start with a presentation, report, assignment, quiz, or crossword.
+quota|Ish yaratish limiti|Лимит работ|Project allowance
+quota_error|Joriy tarifdagi ish yaratish limiti tugagan.|Лимит создания работ по текущему тарифу исчерпан.|You have used the project allowance for your plan.
+admin_generation|Ish yaratish yoqilgan|Создание работ включено|Allow project generation
+welcome|PROVIA o‘quv studiyasi|Учебная студия PROVIA|PROVIA Study Studio
+welcome_copy|O‘quv ishlarini yarating va natijalarni shu yerda boshqaring.|Создавайте учебные работы и управляйте результатами здесь.|Create study materials and manage your projects here.
+services|Ish turlari|Виды работ|Project types
+work_type|Ish turi|Вид работы|Project type
+all_work_types|Barcha ish turlari|Все виды работ|All project types
+choose_work_hint|Ish turini tanlang, mavzuni va kerakli hajmni kiriting.|Выберите вид работы, тему и объём.|Choose a project type, enter your topic, and set the length.
+presentation|Taqdimot|Презентация|Presentation
+presentation_summary|Sarlavha, mazmunli slaydlar va manbalar bilan PowerPoint fayli.|PowerPoint с титульным листом, слайдами и источниками.|A PowerPoint deck with a cover, content slides, and references.
+presentation_unit|mazmun slaydi|слайдов с содержанием|content slides
+report|Referat|Реферат|Report
+report_summary|Kirish, mavzuli bo‘limlar, xulosa va adabiyotlar ro‘yxati.|Введение, тематические разделы, выводы и список литературы.|An introduction, themed sections, a conclusion, and references.
+report_unit|asosiy bo‘lim|основных разделов|body sections
+quiz|Test|Тест|Quiz
+quiz_summary|To‘rtta variantli savollar, alohida javoblar va izohlar.|Вопросы с четырьмя вариантами, отдельные ответы и пояснения.|Four-option questions with a separate, explained answer key.
+quiz_unit|savol|вопросов|questions
+crossword|Krossvord|Кроссворд|Crossword
+crossword_summary|Kesishadigan so‘zlar, raqamli kataklar va alohida yechim.|Пересечения слов, нумерованная сетка и отдельное решение.|A connected grid with numbered clues and a separate solution.
+crossword_unit|so‘z|слов|words
+independent|Mustaqil ish|Самостоятельная работа|Independent assignment
+independent_summary|Nazariy asos, amaliy tahlil va manbali xulosalar.|Теория, практический анализ и выводы со ссылками.|Core concepts, applied analysis, and evidence-based conclusions.
+independent_unit|asosiy bo‘lim|основных разделов|body sections
+thesis|Diplom ishi|Дипломная работа|Thesis
+thesis_paused|Diplom ishi tez orada qo‘shiladi.|Дипломные работы скоро появятся.|Thesis generation is coming soon.
+coming_badge|Tez orada|Скоро|Coming soon
+create_action|Yaratish|Создать|Create
+references|Foydalanilgan manbalar|Источники|References
+introduction|Kirish|Введение|Introduction
+conclusion|Xulosa|Заключение|Conclusion
+contents_title|Mundarija|Содержание|Contents
+work_size|Ish hajmi|Объём работы|Project length
+search_terms|Manba qidirish uchun kalit so‘zlar|Ключевые слова для поиска источников|Source search keywords
+search_terms_hint|Ixtiyoriy. O‘zbekcha qidiruvda natija kam bo‘lsa, mavzuning inglizcha kalit so‘zlarini sinab ko‘ring.|Необязательно. При малом числе результатов попробуйте английские термины по теме.|Optional. Try English keywords for your topic if local-language results are limited.
+doi_label|Maqola DOI raqamlari yoki DOI havolalari|DOI статей или ссылки DOI|Article DOIs or DOI links
+doi_hint|Ixtiyoriy. Har qatorda bitta DOI, ko‘pi bilan to‘rtta. Crossref’da annotatsiyasi mavjud manbalar ishlatiladi.|Необязательно. До четырёх DOI, по одному в строке. Используются записи с аннотацией в Crossref.|Optional. Add up to four DOIs, one per line. Crossref records with abstracts can be used.
+invalid_doi|Har qatorda bitta to‘g‘ri DOI kiriting. Eng ko‘pi to‘rtta.|Укажите корректный DOI на каждой строке, максимум четыре.|Enter one valid DOI per line, up to four.
+source_form_note|Ish mavzusiga mos manbalar Crossref va Wikipedia’dan olinadi. Natijada ularning havolalari ko‘rsatiladi.|Источники по теме подбираются из Crossref и Wikipedia. Ссылки будут в результате.|PROVIA finds sources in Crossref and Wikipedia and includes their links in the result.
+source_error|Mos manbaning matni topilmadi yoki manba xizmati vaqtincha javob bermadi. Kalit so‘z yoki DOI qo‘shib qayta urinib ko‘ring.|Подходящий текст не найден или сервис источников недоступен. Добавьте ключевые слова или DOI и повторите.|No relevant source text was found, or a source service was unavailable. Add keywords or DOIs and try again.
+source_review|Raqamli havolalar yordamida fikrlarni asl manbalardan tekshiring. Antiplag hisoboti faylni u yerga yuklaganingizdan keyin shakllanadi.|Проверьте утверждения по ссылкам на исходные материалы. Отчёт Antiplag формируется после загрузки файла на сервис.|Check claims against their source links. Antiplag produces a report after you upload the file there.
+revise_sources|Manba qidiruvini tahrirlash|Уточнить поиск источников|Refine source search
+open_source|Manbani ochish|Открыть источник|Open source
+open_antiplag|Antiplag.uz’da tekshirish|Проверить на Antiplag.uz|Check on Antiplag.uz
+answer_key|Javoblar kaliti|Ключ с ответами|Answer key
+show_answer|Javob va izoh|Ответ и пояснение|Answer and explanation
+across|Gorizontal|По горизонтали|Across
+down|Vertikal|По вертикали|Down
+row_label|Qator|Строка|Row
+column_label|Ustun|Столбец|Column
+check_answers|Javoblarni tekshirish|Проверить ответы|Check answers
+demo_academic|Demo natijasi suv aylanishi haqidagi namunaviy materialdan tuzilgan.|Демонстрация использует пример о круговороте воды.|This demo uses sample material about the water cycle.
+sample_water_cycle|Tabiatda suv aylanishi|Круговорот воды в природе|The water cycle
+home|Bosh sahifa|Главная|Home
+templates|Shablonlar|Шаблоны|Templates
+plans|Tariflar|Тарифы|Plans
+works|Mening ishlarim|Мои работы|My projects
+account|Profil|Профиль|Profile
+billing|Obuna va to‘lovlar|Подписка и оплата|Subscription & payments
+support|Yordam|Поддержка|Support
+admin|Admin paneli|Админ-панель|Admin panel
+login|Kirish|Войти|Log in
+signup|Ro‘yxatdan o‘tish|Регистрация|Create an account
+logout|Chiqish|Выйти|Log out
+how|Qanday ishlaydi?|Как это работает?|How does it work?
+step1|Ish turini tanlang|Выберите тип работы|Choose a work type
+languages|Hujjat tili|Язык документа|Document language
+search|Qidirish|Поиск|Search
+clear|Tozalash|Сбросить|Clear
+saved|Saralanganlar|Избранное|Saved templates
+favorite|Saralash|Сохранить в избранное|Save template
+unfavorite|Saralanganlardan olish|Удалить из избранного|Remove from saved
+choose|Tanlash|Выбрать|Choose
+download_sample|DOCX namunasi|Пример DOCX|DOCX sample
+currency|so‘m|сум|UZS
+per_month|oyiga|в месяц|per month
+days|kun|дн.|days
+lifetime|Bir martalik bepul imkoniyat|Разовая бесплатная возможность|One-time free allowance
+buy|Telegram orqali sotib olish|Купить через Telegram|Buy via Telegram
+start_free|Bepul boshlash|Начать бесплатно|Start free
+unavailable|Hozir mavjud emas|Сейчас недоступно|Currently unavailable
+role|Rol|Роль|Role
+teacher_no_thesis|O'qituvchilar diplom ishi yarata olmaydi|Преподаватели не могут создавать дипломные работы|Teachers cannot create thesis projects
+user_activity|Foydalanuvchi faoliyati|Активность пользователя|User Activity
+admin_statistics|Statistika|Статистика|Statistics
+works_by_type|Ish turlari bo'yicha|По типам работ|Works by Type
+admin_period|Davr|Период|Period
+expired|Muddati tugagan|Истёк|Expired
+back_to_users|Foydalanuvchilarga qaytish|Вернуться к пользователям|Back to Users
+admin_joined|Qo'shildi|Регистрация|Joined
+admin_last_login|Oxirgi kirish|Последний вход|Last Login
+previous|Oldingi|Предыдущая|Previous
+next|Keyingi|Следующая|Next
+page|Sahifa|Страница|Page
+view_activity|Faoliyatni ko'rish|Просмотреть активность|View Activity
+recent_users|So'nggi foydalanuvchilar|Недавние пользователи|Recent Users
+all_users|Barcha foydalanuvchilar|Все пользователи|All Users
+user_detail_grid|Foydalanuvchi ma'lumotlari|Данные пользователя|User Details
+first|Ism|Имя|First name
+last|Familiya|Фамилия|Last name
+phone|Telefon raqami|Номер телефона|Phone number
+phone_invalid|+998 dan keyingi 9 ta raqamni kiriting.|Введите 9 цифр после +998.|Enter the 9 digits after +998.
+access_hint|Telegram botida o‘z kontaktingizni yuboring. Raqam tasdiqlanganda kabinet shu oynada ochiladi.|Отправьте свой контакт боту Telegram. После подтверждения номера кабинет откроется в этом окне.|Share your own contact with the Telegram bot. Your workspace opens in this window after verification.
+open_bot|Telegram botini ochish|Открыть бот Telegram|Open Telegram bot
+poll|Tasdiqni tekshirish|Проверить подтверждение|Check verification
+wait|Telegram tasdig‘i kutilmoqda|Ожидаем подтверждение Telegram|Waiting for Telegram verification
+expired|Havola muddati tugadi. Yangisini oling.|Срок действия ссылки истёк. Получите новую.|The link expired. Request a new one.
+demo|Mahalliy demo|Локальная демоверсия|Local demo
+demo_note|Demo rejimida matn namunaviy bo‘ladi va haqiqiy to‘lov olinmaydi.|В демоверсии используется пример текста, реальные платежи не принимаются.|Demo mode uses sample text and does not accept real payments.
+staff_login|Administrator kirishi|Вход администратора|Administrator login
+hello|Salom|Здравствуйте|Hello
+recent|So‘nggi ishlar|Последние работы|Recent projects
+active_plan|Faol tarif|Активный тариф|Active plan
+remaining|Qolgan limit|Остаток лимита|Remaining allowance
+ready|Tayyor|Готово|Ready
+queued|Navbatda|В очереди|Queued
+running|Yaratilmoqda|Создаётся|Generating
+failed|Xatolik|Ошибка|Failed
+empty|Hozircha hech narsa yo‘q.|Здесь пока ничего нет.|Nothing here yet.
+topic|Diplom mavzusi|Тема дипломной работы|Thesis topic
+brief|Mavzu va talablarga izoh|Описание темы и требований|Topic brief and requirements
+brief_hint|Maqsad, tadqiqot obyekti, metodlar, mavjud ma’lumotlar va universitet formatini yozing.|Опишите цель, объект, методы, имеющиеся данные и требования к оформлению.|Describe the objective, research object, methods, available data, and formatting rules.
+supervisor|Ilmiy rahbar|Научный руководитель|Supervisor
+sources|Tasdiqlangan adabiyot va havolalar|Проверенная литература и ссылки|Verified references and links
+source_hint|Har qatorga bittadan manba yozing. Faqat o‘zingiz tekshirgan manbalarni kiriting.|Один источник на строку. Указывайте только проверенные вами источники.|Enter one source per line. Use only sources you have verified.
+layout|Shablon|Шаблон|Template
+save|Saqlash|Сохранить|Save
+cancel|Bekor qilish|Отменить|Cancel
+back|Orqaga|Назад|Back
+archive|Arxivlash|В архив|Archive
+restore|Tiklash|Восстановить|Restore
+archived|Arxiv|Архив|Archive
+retry|Qayta urinish|Повторить|Try again
+download|DOCX yuklab olish|Скачать DOCX|Download DOCX
+generation_hint|Manbalar qidirilmoqda va ish tayyorlanmoqda. Bu oynani yopishingiz mumkin.|Идёт поиск источников и подготовка работы. Страницу можно закрыть.|PROVIA is finding sources and preparing your project. You can close this page.
+permission_error|Bu amal uchun ruxsat yo‘q.|Действие недоступно.|This action is unavailable.
+setup_error|Xizmat vaqtincha mavjud emas. Sozlamalarni administrator tekshirishi kerak.|Сервис временно недоступен. Администратору нужно проверить настройки.|This service is temporarily unavailable. An administrator needs to check its settings.
+generation_error|Matn yaratish yakunlanmadi. Qayta urinib ko‘ring yoki yordamga yozing.|Не удалось завершить создание текста. Повторите попытку или напишите в поддержку.|Draft generation did not finish. Try again or contact support.
+provider_error|AI xizmatining javobida xatolik. Qayta urinib ko‘ring yoki yordamga yozing.|Ошибка ответа сервиса ИИ. Повторите попытку или обратитесь в поддержку.|The AI service returned an error. Try again or contact support.
+output_error|AI matni tekshiruvdan o‘tmadi. Qayta urinib ko‘ring.|Текст ИИ не прошёл проверку. Повторите попытку.|The AI output failed validation. Try again.
+saved_ok|O‘zgarishlar saqlandi.|Изменения сохранены.|Changes saved.
+select_lang|Interfeys tili|Язык интерфейса|Interface language
+order|Buyurtma|Заказ|Order
+amount|Summa|Сумма|Amount
+status|Holat|Статус|Status
+date|Sana|Дата|Date
+review|Tekshirilmoqda|На проверке|Under review
+approved|Tasdiqlangan|Подтверждено|Approved
+rejected|Rad etilgan|Отклонено|Rejected
+cancelled|Bekor qilingan|Отменено|Cancelled
+receipt_wait|Chek kutilmoqda|Ожидаем чек|Awaiting receipt
+order_hint|Botda Start tugmasini bosing. Bot tarifi, summasi va karta ma’lumotlarini ko‘rsatadi. To‘lovdan keyin chek rasmini yoki PDF faylini botga yuboring.|Нажмите Start в боте. Бот покажет тариф, сумму и реквизиты карты. После оплаты отправьте фото чека или PDF.|Tap Start in the bot. It will show the plan, amount, and card details. After paying, send a receipt photo or PDF.
+review_hint|Administrator chekni 24 soat ichida ko‘rib chiqadi. Holat shu sahifada yangilanadi.|Администратор проверяет чек в течение 24 часов. Статус обновится на этой странице.|An administrator reviews the receipt within 24 hours. This page shows the latest status.
+deadline|Ko‘rib chiqish muddati|Срок проверки|Review deadline
+overdue|24 soatdan oshgan|Просрочено более 24 часов|Overdue beyond 24 hours
+valid_until|Amal qilish muddati|Действует до|Valid until
+starts|Boshlanishi|Начало|Starts
+pending_order|Avvalgi buyurtmani oching yoki bekor qiling.|Откройте или отмените предыдущий заказ.|Open or cancel the previous order first.
+topic_support|Xabar mavzusi|Тема обращения|Subject
+message|Xabar|Сообщение|Message
+send|Yuborish|Отправить|Send
+reply|Javob|Ответ|Reply
+first_contact|Telegram’da o‘z telefon raqamingizni ulashing.|Поделитесь своим номером телефона в Telegram.|Share your own phone number in Telegram.
+share_contact|Telefon raqamini yuborish|Поделиться номером|Share phone number
+bad_contact|Raqam mos kelmadi yoki kontakt sizniki emas. Saytdagi raqamni tekshiring.|Номер не совпал или контакт вам не принадлежит. Проверьте номер на сайте.|The number did not match or the contact was not yours. Check the number on the site.
+verified|Tasdiqlandi. Kirishni yakunlash uchun sayt oynasiga qayting.|Подтверждено. Вернитесь на сайт, чтобы завершить вход.|Verified. Return to your browser to finish signing in.
+bot_link|Boshlash uchun PROVIA saytidan havola oling.|Получите ссылку на сайте PROVIA.|Get a link on the PROVIA website to get started.
+card|Karta raqami|Номер карты|Card number
+card_owner|Karta egasi|Владелец карты|Cardholder
+receipt_send|Chek rasmini yoki 10 MB gacha PDF yuboring.|Отправьте фото чека или PDF до 10 МБ.|Send a receipt photo or PDF up to 10 MB.
+receipt_bad|Chek qabul qilinmadi. Buyurtma havolasini qayta oching yoki boshqa fayl yuboring.|Чек не принят. Снова откройте ссылку заказа или отправьте другой файл.|Receipt not accepted. Reopen the order link or send a different file.
+receipt|Chek|Чек|Receipt
+approve|Tasdiqlash|Подтвердить|Approve
+reject|Rad etish|Отклонить|Reject
+reason|Izoh|Комментарий|Notes
+users|Foydalanuvchilar|Пользователи|Users
+settings|Sozlamalar|Настройки|Settings
+orders|Buyurtmalar|Заказы|Orders
+manage|Boshqarish|Управление|Manage
+stats|Oxirgi 14 kun faolligi|Активность за 14 дней|Last 14 days
+control|Platforma boshqaruvi|Управление платформой|Platform management
+reference_note|Manbalar foydalanuvchi tomonidan taqdim etilgan. Matn, metod va xulosalarni topshirishdan oldin tekshiring.|Источники предоставлены пользователем. Проверьте текст, методику и выводы перед сдачей.|References were provided by the user. Review the text, methods, and conclusions before submission.
+demo_order|Sinov chekini yuborish|Отправить тестовый чек|Submit a test receipt
+menu|Menyu|Меню|Menu
+field_error|Maydonlarni tekshiring va qayta urinib ko‘ring.|Проверьте поля и повторите попытку.|Check the fields and try again.
+auth_error|Raqam yoki kirish so‘rovi tasdiqlanmadi.|Не удалось подтвердить номер или запрос на вход.|The number or sign-in request could not be verified.
+edit_title|Diplom matnini tahrirlash|Редактирование дипломной работы|Edit thesis text
+sample|Shablon namunasi|Образец шаблона|Template sample
+admin_provia|PROVIA boshqaruvi|Управление PROVIA|PROVIA management
+admin_name_uz|O‘zbekcha nomi|Название на узбекском|Uzbek name
+admin_name_ru|Ruscha nomi|Название на русском|Russian name
+admin_name_en|Inglizcha nomi|Название на английском|English name
+admin_code|Kod|Код|Code
+admin_active|Faol|Активен|Active
+admin_quota|Hujjatlar limiti|Лимит документов|Document allowance
+admin_days|Davomiyligi (kun)|Длительность (дни)|Duration (days)
+admin_color|Asosiy rang (HEX)|Основной цвет (HEX)|Main color (HEX)
+admin_accent|Aksent rang (HEX)|Акцентный цвет (HEX)|Accent color (HEX)
+admin_cover|Muqova turi|Тип обложки|Cover style
+admin_focus|Tadqiqot yo‘nalishi|Направление исследования|Research focus
+admin_font|Shrift|Шрифт|Font
+admin_position|Tartib raqami|Порядок сортировки|Sort order
+admin_provider|AI provayderi|Провайдер ИИ|AI provider
+admin_model|AI modeli (ixtiyoriy)|Модель ИИ (необязательно)|AI model override
+admin_signup|Ro‘yxatdan o‘tish ochiq|Регистрация открыта|Allow registration
+admin_sales|Obuna sotuvi ochiq|Продажа подписок открыта|Allow purchases
+admin_instructions|AI uchun qo‘shimcha ko‘rsatmalar|Дополнительные инструкции для ИИ|Additional AI instructions
+admin_demo|Demo hisob|Демо-аккаунт|Demo account
+admin_error|Xato kodi|Код ошибки|Error code
+admin_stage|Jarayon (%)|Прогресс (%)|Progress (%)
+admin_content|Hujjat matni|Текст документа|Document content
+admin_attempts|Urinishlar|Попытки|Attempts
+admin_changed|Yangilangan sana|Дата изменения|Updated
+admin_due|Yuborish vaqti|Время отправки|Delivery time
+admin_sent|Yuborildi|Отправлено|Sent
+admin_chat|Telegram chat ID|ID чата Telegram|Telegram chat ID
+admin_method|Xabar turi|Тип сообщения|Message type
+admin_notices|Telegram bildirishnomalari|Уведомления Telegram|Telegram notices
+admin_free_code|Free tizimning asosiy tarifidir.|Free — системный базовый тариф.|Free is the system fallback plan.
+admin_free_price|Free narxi 0 bo‘lishi, pullik tarif narxi esa musbat bo‘lishi kerak.|Цена Free должна быть 0, у платного тарифа — больше 0.|Free must cost 0 and paid plans must have a positive price.
+cycle_hint|Faol obunangiz bo‘lsa, yangi obuna joriy muddat tugagandan keyin boshlanadi.|При действующей подписке новый период начнётся после её окончания.|If you already have a subscription, the new period starts after it ends.
+username|Username|Имя пользователя|Username
+password|Parol|Пароль|Password
+current_password|Joriy parol|Текущий пароль|Current password
+new_password|Yangi parol|Новый пароль|New password
+confirm_password|Parolni takrorlang|Повторите пароль|Confirm password
+username_taken|Bu username band.|Это имя уже занято.|This username is taken.
+login_invalid|Username yoki parol xato.|Неверное имя пользователя или пароль.|Incorrect username or password.
+login_limited|Urinishlar soni oshib ketdi. Bir necha daqiqadan keyin urinib ko‘ring.|Слишком много попыток. Повторите через несколько минут.|Too many attempts. Try again in a few minutes.
+login_hint|Kabinetga kirish uchun username va parolingizni kiriting.|Введите имя пользователя и пароль для входа.|Enter your username and password to sign in.
+activate_account|Eski hisobni faollashtirish|Активировать старый аккаунт|Activate an existing account
+activate_hint|Avval Telegram raqamingizni tasdiqlang, keyin username va parol yarating.|Подтвердите номер через Telegram, затем создайте имя пользователя и пароль.|Verify your number with Telegram, then set your username and password.
+setup_credentials|Keyingi safar kirish uchun username tanlang va parol yarating.|Укажите имя пользователя и создайте пароль для следующего входа.|Choose a username and set a password for your next sign-in.
+password_optional|Parolni o‘zgartirmoqchi bo‘lsangiz, shu maydonlarni to‘ldiring.|Заполните эти поля, чтобы изменить пароль.|Fill in these fields to change your password.
+all_tiers|Barcha darajalar|Все уровни|All tiers
+add|Qo‘shish|Добавить|Add
+open|Ochish|Открыть|Open
+pages|Sahifalar|Страницы|Pages
+next|Keyingi|Далее|Next
+yes|Ha|Да|Yes
+no|Yo‘q|Нет|No
+bot_pick_plan|Sotib olmoqchi bo‘lgan tarifni tanlang.|Выберите тариф для покупки.|Choose a plan to purchase.
+bot_pending|Tekshiruv kutayotgan to‘lovlar|Платежи на проверке|Payments awaiting review
+bot_order_closed|Bu buyurtma allaqachon ko‘rib chiqilgan.|Этот заказ уже обработан.|This order has already been reviewed.
+bot_admin_menu|PROVIA admin. To‘lovlar uchun /admin, tariflar uchun /plans.|PROVIA админ. Платежи — /admin, тарифы — /plans.|PROVIA admin. Use /admin for payments and /plans for plans.
+password_changed_elsewhere|Parol boshqa oynada yangilangan. Sahifani qayta oching.|Пароль изменён в другом окне. Откройте страницу заново.|The password changed in another window. Reopen the page.
+delete_record|O‘chirish|Удалить|Delete
+confirm_delete|Ushbu yozuvni o‘chirishni tasdiqlayman.|Подтверждаю удаление записи.|I confirm deletion of this record.
+about|Biz haqimizda|О платформе|About
+help|Yordam|Помощь|Help
+faq_heading|Ko‘p so‘raladigan savollar|Частые вопросы|Frequently asked questions
+faq_sources_question|Manbalarni qanday tekshiraman?|Как проверить источники?|How do I check my sources?
+faq_sources_answer|Tayyor loyihadagi adabiyotlar ro‘yxatidan manbani oching va matndagi iqtibos bilan solishtiring. Mavzu bo‘yicha DOI raqamlarini ham kiritishingiz mumkin.|Откройте источник из списка литературы проекта и сопоставьте его с цитатой. Также можно указать DOI статей по теме.|Open a reference from the completed project and compare it with the citation in the text. You can also supply article DOIs for your topic.
+faq_exports_question|Qaysi formatlarni yuklab olsam bo‘ladi?|Какие форматы можно скачать?|Which formats can I download?
+faq_exports_answer|Prezentatsiyalar PPTX, referat, mustaqil ish, test va krossvordlar DOCX formatida yuklanadi. Test va krossvord javoblari alohida faylda mavjud.|Презентации доступны в PPTX, рефераты, самостоятельные работы, тесты и кроссворды — в DOCX. Ответы к тестам и кроссвордам скачиваются отдельно.|Download presentations as PPTX and reports, assignments, quizzes, and crosswords as DOCX. Quiz and crossword answer keys are available as separate files.
+faq_thesis_question|Diplom ishi yaratish mumkinmi?|Доступна ли генерация дипломных работ?|Can I generate a thesis?
+cancel_generation|Generatsiyani bekor qilish|Отменить генерацию|Cancel generation
+sort_projects|Loyihalarni saralash|Сортировка проектов|Sort projects
+newest|Eng yangilari|Сначала новые|Newest first
+oldest|Eng eskilari|Сначала старые|Oldest first
+title_order|Nomi bo‘yicha|По названию|By title
+step4|Tayyor faylni yuklab oling|Скачайте готовый файл|Download the finished file
+step4copy|Tahrirni Word yoki PowerPoint formatida davom ettiring.|Продолжите редактирование в Word или PowerPoint.|Continue editing in Word or PowerPoint.
+edit_section|Tahrirlash|Редактировать|Edit
+edit_block_title|Sarlavha|Заголовок|Title
+edit_text|Matn|Текст|Text
+edit_reference_hint|Matnga bog‘langan manbalar saqlanadi. O‘zgartirgan fikrlaringizni manbalar bilan solishtiring.|Связанные источники сохраняются. Сверьте новые формулировки с источниками.|Existing citations stay attached. Review the revised claims against their sources.
+edit_reference_error|Matnga yangi havola yoki iqtibos raqamini kiritmang.|Используйте существующие ссылки и номера источников.|Use the existing citations for this text.
+edit_conflict|Loyiha boshqa oynada o‘zgartirilgan. Joriy versiyani loyihadan qayta oching.|Проект изменён в другом окне. Откройте актуальную версию проекта.|The project changed in another window. Reopen the section from the project to load the current version.
+practice_quiz|Testni ishlash|Пройти тест|Take quiz
+quiz_score|Natija|Результат|Score
+quiz_correct|To‘g‘ri|Верно|Correct
+quiz_incorrect|Noto‘g‘ri|Неверно|Incorrect
+source_library|Manbalar kutubxonasi|Библиотека источников|Source library
+quality|Sifat tekshiruvi|Проверка качества|Quality checks
+quality_scope|Ichki tuzilma va iqtibos raqamlari tekshiriladi. Faktlar va antiplagiat uchun alohida tekshiruv kerak.|Проверяются структура и номера ссылок. Для фактов и заимствований требуется отдельная проверка.|These checks cover document structure and citation numbering. Fact checking and plagiarism detection require separate review.
+quality_repeated|Aynan takrorlangan matnlar|Точные повторы текста|Repeated text passages
+quality_missing|Iqtibossiz yozuvlar|Записи без ссылок|Entries without citations
+quality_invalid|Noto‘g‘ri iqtibos raqamlari|Некорректные номера ссылок|Invalid citation numbers
+quality_unused|Ishlatilmagan manbalar|Неиспользованные источники|Unused references
+review_empty|Tayyor loyihalar shu yerda ko‘rinadi.|Здесь появятся готовые проекты.|Completed projects will appear here.
+remember_session|Kirishni eslab qolish|Запомнить вход|Keep me signed in
+generation_jobs|Generatsiya vazifalari|Задачи генерации|Generation jobs
+job_state|Vazifa holati|Статус задачи|Job status
+all_states|Barcha holatlar|Все статусы|All statuses
+search_workspace|Ish maydonida qidirish|Поиск в рабочем пространстве|Search workspace
+search_projects|Loyiha nomini kiriting|Введите название проекта|Enter a project title
+close_dialog|Yopish|Закрыть|Close
+project_history|Versiyalar tarixi|История версий|Version history
+project_history_help|Oldingi versiyani tiklaganingizda joriy matn tarixda saqlanadi.|При восстановлении предыдущей версии текущий текст сохраняется в истории.|Restoring an earlier version saves the current text to history.
+project_history_empty|Slayd yoki bo‘limga o‘zgartirish kiritilgach, oldingi matn shu yerda ko‘rinadi.|Предыдущий текст появится здесь после первого изменения слайда или раздела.|Earlier text appears here after you edit a slide or section.
+project_topic|Loyiha mavzusi|Тема проекта|Project topic
+project_documents|Hujjatlar|Документы|Documents
+hero_line|O‘z dizayningiz qoladi, mazmun yangilanadi.|Ваш дизайн остаётся, меняется содержание.|Your design stays. The content is new.
+hero_pitch|Oldin tayyorlagan slayd, referat yoki mustaqil ishingizni yuklang va yangi mavzuni yozing. PROVIA matnni yangilaydi, ko‘rinishni esa o‘zingiznikidek saqlaydi.|Загрузите прежнюю презентацию, реферат или самостоятельную работу и укажите новую тему. PROVIA обновит текст и сохранит ваше оформление.|Upload slides, a report or an assignment you made before and enter a new topic. PROVIA rewrites the text and keeps your layout.
+swap_old|Oldingi mavzu|Прежняя тема|Previous topic
+swap_new|Yangi mavzu|Новая тема|New topic
+swap_caption|Bir xil dizayn, yangi ish|То же оформление, новая работа|Same design, new work
+step2|Namuna faylingizni yuklang|Загрузите свой образец|Upload your sample file
+step2copy|Slayd uchun PPTX, referat va mustaqil ish uchun DOCX. Bu ixtiyoriy.|PPTX для презентации, DOCX для реферата и самостоятельной работы. Это необязательно.|PPTX for slides, DOCX for reports and assignments. This step is optional.
+step3|Til va hajmni tanlang|Выберите язык и объём|Choose language and length
+step3copy|Manbalar asosida matn tayyorlanadi.|Текст готовится по источникам.|The text is written from real sources.
+price_hint|Barcha tariflarda UZ, RU, EN tillari va o‘z dizayningizdan foydalanish mavjud.|На всех тарифах есть UZ, RU, EN и работа с вашим дизайном.|Every plan includes UZ, RU, EN and your own design.
+about_copy|PROVIA talaba va o‘qituvchilar uchun o‘quv materiallari tayyorlash maydonidir. O‘z namunangizni yuklang yoki toza hujjat yarating, manbalarni tekshiring va tahrirlanadigan faylni yuklab oling.|PROVIA помогает студентам и преподавателям готовить учебные материалы. Загрузите свой образец или создайте чистый документ, проверьте источники и скачайте редактируемый файл.|PROVIA helps students and teachers prepare study materials. Upload your own sample or start clean, check the sources and download an editable file.
+student|Talaba / o‘quvchi|Студент / ученик|Student
+teacher|O‘qituvchi|Преподаватель|Teacher
+students|Talaba va o‘quvchilar|Студенты и ученики|Students
+teachers|O‘qituvchilar|Преподаватели|Teachers
+student_hint|Referat, mustaqil ish, slayd va testlar|Рефераты, самостоятельные, презентации и тесты|Reports, assignments, slides and quizzes
+teacher_hint|Dars slaydlari, testlar va krossvordlar|Слайды к урокам, тесты и кроссворды|Lesson slides, quizzes and crosswords
+select_role|Siz kimsiz?|Кто вы?|Who are you?
+role_required|Talaba yoki o‘qituvchini tanlang.|Выберите: студент или преподаватель.|Choose student or teacher.
+profile_incomplete|O‘qish joyi va boshqa majburiy maydonlarni to‘ldiring.|Заполните учебное заведение и обязательные поля.|Fill in the institution and the required fields.
+complete_profile|O‘qish yoki ish joyingiz haqidagi ma’lumot kiritilmagan.|Не заполнены данные об учёбе или работе.|Your study or work details are missing.
+institution|O‘qish yoki ish joyi|Место учёбы или работы|Institution
+institution_placeholder|Universitet, kollej yoki maktab nomi|Название вуза, колледжа или школы|University, college or school
+field_of_study|Yo‘nalish / mutaxassislik|Направление / специальность|Field of study
+field_placeholder|Masalan: Iqtisodiyot|Например: Экономика|For example: Economics
+subject_expertise|O‘qitadigan fan|Преподаваемый предмет|Subject taught
+subject_placeholder|Masalan: Informatika|Например: Информатика|For example: Computer science
+academic_level|Ta’lim bosqichi|Уровень образования|Level
+select_level|Tanlang|Выберите|Select
+school|Maktab|Школа|School
+college|Kollej / litsey|Колледж / лицей|College
+bachelor|Bakalavr|Бакалавриат|Bachelor
+master|Magistratura|Магистратура|Master
+phd|Doktorantura|Докторантура|PhD
+course|Kurs / sinf|Курс / класс|Year
+group|Guruh|Группа|Group
+department|Kafedra|Кафедра|Department
+position|Lavozim|Должность|Position
+study_details|O‘qish ma’lumotlari|Данные об учёбе|Study details
+teacher_details|O‘qituvchi ma’lumotlari|Данные преподавателя|Teaching details
+student_panel|Talaba paneli|Панель студента|Student panel
+teacher_panel|O‘qituvchi paneli|Панель преподавателя|Teacher panel
+student_welcome|Referat, mustaqil ish va slaydlaringizni shu yerda tayyorlang.|Готовьте рефераты, самостоятельные работы и презентации здесь.|Prepare your reports, assignments and slides here.
+teacher_welcome|Darsga slayd, test va krossvordlarni shu yerda tayyorlang.|Готовьте слайды, тесты и кроссворды к урокам здесь.|Prepare slides, quizzes and crosswords for your classes here.
+student_tools|O‘qish uchun ishlar|Работы для учёбы|Coursework
+teacher_tools|Dars materiallari|Материалы к уроку|Lesson materials
+new_lesson|Dars materiali yaratish|Создать материал к уроку|New lesson material
+my_materials|Materiallarim|Мои материалы|My materials
+reference_document|Namuna fayl (ixtiyoriy)|Файл-образец (необязательно)|Sample file (optional)
+reference_help_pptx|Oldingi slaydingizni yuklang (.pptx, 15 MB gacha). Fon, ranglar, shriftlar va rasmlar saqlanadi, matn yangilanadi. Rasm, jadval va diagramma ichidagi ma’lumot o‘zgarmaydi.|Загрузите прежнюю презентацию (.pptx, до 15 МБ). Фон, цвета, шрифты и картинки сохранятся, текст обновится. Содержимое картинок, таблиц и диаграмм не меняется.|Upload earlier slides (.pptx, up to 15 MB). Backgrounds, colours, fonts and pictures stay and the text is replaced. Pictures, tables and charts are not rewritten.
+reference_help_docx|Oldingi ishingizni yuklang (.docx, 15 MB gacha). Titul varaq, shrift, oraliq va sahifa sozlamalari saqlanadi. Asosiy qismdagi eski jadval va rasmlar olib tashlanadi.|Загрузите прежнюю работу (.docx, до 15 МБ). Сохранятся титульный лист, шрифты, интервалы и параметры страницы. Старые таблицы и рисунки из основной части удаляются.|Upload earlier work (.docx, up to 15 MB). The cover, fonts, spacing and page setup stay. Old tables and pictures in the body are removed.
+reference_topic|Namunadagi eski mavzu (ixtiyoriy)|Старая тема в образце (необязательно)|Old topic in the sample (optional)
+reference_topic_help|Titul varaqda qanday yozilgan bo‘lsa, shundayligicha kiriting.|Введите точно так, как написано на титуле.|Type it exactly as written on the cover.
+reference_pptx_only|PPTX fayl yuklang. Eski .ppt faylni PowerPoint’da .pptx qilib saqlang.|Загрузите файл PPTX. Старый .ppt пересохраните как .pptx.|Upload a PPTX file. Save an old .ppt as .pptx first.
+reference_docx_only|DOCX fayl yuklang. Eski .doc faylni Word’da .docx qilib saqlang.|Загрузите файл DOCX. Старый .doc пересохраните как .docx.|Upload a DOCX file. Save an old .doc as .docx first.
+reference_too_large|Fayl juda katta. 15 MB gacha yuklang.|Файл слишком большой. Не более 15 МБ.|The file is too large. The limit is 15 MB.
+reference_no_content|Namunada matnli slayd yoki abzaslar topilmadi.|В образце не найдены слайды или абзацы с текстом.|The sample has no text slides or paragraphs to follow.
+reference_no_topic|Titul varaqdagi mavzu aniqlanmadi. “Namunadagi eski mavzu” maydoniga uni aynan yozing.|Не удалось найти тему на титуле. Впишите её в поле «Старая тема в образце».|The topic on the cover was not found. Type it in the “Old topic” field.
+design_applied|Yuklab olinadigan fayl sizning namunangiz dizaynida tayyorlanadi.|Скачиваемый файл оформлен по вашему образцу.|The download uses the design of your sample.
+own_design_badge|o‘z dizayningiz bilan|с вашим дизайном|with your design
+own_design_feature|O‘z namunangiz dizaynida yaratish|Оформление по вашему образцу|Use your own design
+faq_design_question|O‘z shablonimni ishlata olamanmi?|Можно использовать своё оформление?|Can I use my own design?
+faq_design_answer|Ha. Slayd uchun PPTX, referat va mustaqil ish uchun DOCX yuklang. Yangi matn o‘sha fayl ichiga yoziladi.|Да. Загрузите PPTX для презентации или DOCX для реферата. Новый текст записывается в этот файл.|Yes. Upload a PPTX for slides or a DOCX for a report. The new text is written into that file.
+uploaded_sample|Yuklangan namuna|Загруженный образец|Uploaded sample
+no_content_yet|Bu ishda hali tayyor matn yo‘q.|В этой работе пока нет готового текста.|This project has no finished content yet.
+edit_account|Akkauntni tahrirlash|Редактировать аккаунт|Edit account
+total_works|Jami ishlar|Всего работ|All projects
+all_works|Yaratgan ishlari|Созданные работы|Projects
+in_progress|Jarayonda|В процессе|In progress
+active|Faol|Активна|Active
+expired_plan|Tugagan|Истекла|Ended
+actions|Amallar|Действия|Actions

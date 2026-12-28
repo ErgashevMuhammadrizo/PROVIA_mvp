@@ -1,0 +1,36 @@
+html[data-theme], :root {
+  color-scheme: dark;
+  --primary: #4b3274;
+  --secondary: #251939;
+  --accent: #e1c7ff;
+  --primary-fg: #fff;
+  --body-fg: #f4ecff;
+  --body-quiet-color: #cabadded;
+  --body-loud-color: #fff;
+  --body-bg: #100e1b;
+  --header-color: #f4e9ff;
+  --header-branding-color: #f3ddff;
+  --header-bg: #231633;
+  --breadcrumbs-fg: #e8d5f8;
+  --breadcrumbs-link-fg: #fff;
+  --breadcrumbs-bg: #322149;
+  --link-fg: #d7adff;
+  --link-hover-color: #f0e0ff;
+  --link-selected-fg: #ecd9ff;
+  --hairline-color: #47365b;
+  --border-color: #503765;
+  --darkened-bg: #161123;
+  --selected-bg: #251a37;
+  --selected-row: #403057;
+  --button-fg: #fff;
+  --button-bg: #6640a4;
+  --button-hover-bg: #8055bc;
+  --default-button-bg: #7846cc;
+  --default-button-hover-bg: #8c59df;
+  --object-tools-fg: #fff;
+  --object-tools-bg: #65438c;
+  --object-tools-hover-bg: #8057aa;
+}
+#site-name a { font-weight: 850; letter-spacing: -.035em; }
+#site-name span { font-size: 14px; font-weight: 600; letter-spacing: 0; }
+#theme-toggle, .theme-toggle { display: none; }

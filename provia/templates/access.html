@@ -1,0 +1,34 @@
+{% extends 'base.html' %}{% load provia_tags %}
+{% block title %}{% if signup %}{% t 'signup' %}{% elif mode == 'activate' %}{% t 'activate_account' %}{% else %}{% t 'login' %}{% endif %} · PROVIA{% endblock %}
+{% block main %}
+<div class="wrap auth-area"><section class="card auth">
+  <h1>{% if signup %}{% t 'signup' %}{% elif mode == 'activate' %}{% t 'activate_account' %}{% else %}{% t 'login' %}{% endif %}</h1>
+  <p>{% if mode == 'login' %}{% t 'login_hint' %}{% elif mode == 'activate' %}{% t 'activate_hint' %}{% else %}{% t 'access_hint' %}{% endif %}</p>
+  <form method="post" class="form-stack">{% csrf_token %}
+    <input type="hidden" name="mode" value="{{ mode }}">
+    {% if mode == 'login' %}
+      <input type="hidden" name="next" value="{{ target }}">
+      <label>{% t 'username' %}<input name="username" autocomplete="username" autocapitalize="none" value="{{ request.POST.username }}" required maxlength="150"></label>
+      <label>{% t 'password' %}<input name="password" type="password" autocomplete="current-password" required maxlength="4096"></label>
+      <label class="remember-session"><input name="remember" type="checkbox" value="1"> {% t 'remember_session' %}</label>
+    {% else %}
+      {% if signup %}
+        <div class="form-grid">
+          <label>{% t 'first' %}<input name="first" autocomplete="given-name" value="{{ request.POST.first }}" required maxlength="100"></label>
+          <label>{% t 'last' %}<input name="last" autocomplete="family-name" value="{{ request.POST.last }}" required maxlength="100"></label>
+        </div>
+        {% include 'role_fields.html' with values=request.POST %}
+      {% endif %}
+      <label for="phone">{% t 'phone' %}</label>
+      <div class="phone-field"><span>+998</span><input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="90 123 45 67" value="{{ request.POST.phone }}" required maxlength="22"></div>
+    {% endif %}
+    <button class="button primary" type="submit">{% if signup %}{% t 'signup' %}{% elif mode == 'activate' %}{% t 'open_bot' %}{% else %}{% t 'login' %}{% endif %}</button>
+  </form>
+  <div class="auth-options">
+    {% if mode != 'login' %}<a href="{% url 'login' %}">{% t 'login' %}</a>{% endif %}
+    {% if not signup %}<a href="{% url 'access' %}">{% t 'signup' %}</a>{% endif %}
+    {% if mode == 'login' %}<a href="{% url 'access' %}?mode=activate">{% t 'activate_account' %}</a>{% endif %}
+    {% if demo %}<form method="post" action="{% url 'demo_login' %}" class="actions">{% csrf_token %}<button class="button secondary" name="role" value="student">{% t 'demo' %}: {% t 'student' %}</button><button class="button secondary" name="role" value="teacher">{% t 'demo' %}: {% t 'teacher' %}</button></form>{% endif %}
+  </div>
+</section></div>
+{% endblock %}

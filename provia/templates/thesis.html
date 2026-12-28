@@ -1,0 +1,44 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{{ work.topic }} · PROVIA{% endblock %}
+{% block crumb %}<a href="{% url 'works' %}">{% t 'works' %}</a>{% endblock %}
+{% block panel %}
+<div class="section-head">
+  <span class="status {{ work.status }}" id="job-label">{{ work.status|state:lang }}</span>
+  <h1>{{ work.topic }}</h1>
+  <div class="actions">
+    {% if work.status == 'ready' %}<a class="button primary" href="{% url 'download' work.pk %}">↓ {% t 'download' %}</a>{% endif %}
+    <form method="post" action="{% url 'thesis_action' work.pk %}">{% csrf_token %}
+      {% if work.archived %}<button class="button quiet" name="action" value="restore">{% t 'restore' %}</button>
+      {% else %}<button class="button quiet" name="action" value="archive">{% t 'archive' %}</button>{% endif %}
+    </form>
+  </div>
+</div>
+{% if work.status == 'ready' %}
+  <p class="notice">{% t 'reference_note' %}</p>
+  <form method="post" action="{% url 'thesis_action' work.pk %}" class="card form-stack editor">
+    {% csrf_token %}<h2>{% t 'edit_title' %}</h2>
+    {% for key, label, value, path, multiple in fields %}
+      <label>{{ label }}{% if multiple or key == 'abstract' %}
+        <textarea name="{{ key }}" lang="{{ work.language }}" rows="{% if key == 'abstract' or key == 'keywords' %}4{% else %}7{% endif %}" maxlength="16000">{{ value }}</textarea>
+      {% else %}<input name="{{ key }}" lang="{{ work.language }}" value="{{ value }}" maxlength="160" required>{% endif %}</label>
+    {% endfor %}
+    <div><button class="button primary" name="action" value="save">{% t 'save' %}</button></div>
+  </form>
+{% elif work.status == 'failed' or work.status == 'cancelled' %}
+  {% if work.error %}<div class="notice error">{{ work.error|state:lang }}</div>{% endif %}
+  {% if legacy_generation %}
+    <form method="post" action="{% url 'thesis_action' work.pk %}">{% csrf_token %}
+      <button class="button secondary" name="action" value="retry">{% t 'retry' %}</button>
+    </form>
+  {% else %}<p class="notice">{% t 'thesis_paused' %}</p>{% endif %}
+{% else %}
+  <div class="card form-stack" data-job-poll="{% url 'thesis_status' work.pk %}">
+    <label for="job-progress">{% t 'generation_hint' %}</label>
+    <progress id="job-progress" max="100" value="{{ work.stage }}"></progress>
+    <span id="job-percent" aria-live="polite">{{ work.stage }}%</span>
+    {% if legacy_generation %}<form method="post" action="{% url 'thesis_action' work.pk %}">{% csrf_token %}
+      <button class="button danger" name="action" value="cancel">{% t 'cancel_generation' %}</button>
+    </form>{% endif %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'new' %} · PROVIA{% endblock %}
+{% block crumb %}{% t 'new' %}{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t 'new' %}</h1><p>{% t 'choose_work_hint' %}</p></div>
+{% include 'product_grid.html' %}
+{% endblock %}

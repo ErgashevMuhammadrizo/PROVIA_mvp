@@ -1,0 +1,37 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'account' %} · PROVIA{% endblock %}
+{% block panel %}
+<section class="welcome {% if user.role == 'teacher' %}welcome-teacher{% endif %}">
+  <div>
+    <h1>{% t 'hello' %}, {{ user.first_name|default:user.username }}.</h1>
+    <p>{% if user.role == 'teacher' %}{% t 'teacher_welcome' %}{% else %}{% t 'student_welcome' %}{% endif %}</p>
+    <a class="button gold" href="{% url 'new' %}">{% if user.role == 'teacher' %}{% t 'new_lesson' %}{% else %}{% t 'new' %}{% endif %}</a>
+  </div>
+  {% if user.institution %}
+  <dl>
+    <div><dt>{% t 'institution' %}</dt><dd>{{ user.institution }}</dd></div>
+    {% if user.role == 'teacher' %}
+      <div><dt>{% t 'subject_expertise' %}</dt><dd>{{ user.subject_expertise }}</dd></div>
+      {% if user.department %}<div><dt>{% t 'department' %}</dt><dd>{{ user.department }}</dd></div>{% endif %}
+    {% else %}
+      <div><dt>{% t 'field_of_study' %}</dt><dd>{{ user.field_of_study }}</dd></div>
+      <div><dt>{% t 'course' %}</dt><dd>{{ user.course }}{% if user.group %}, {{ user.group }}{% endif %}</dd></div>
+    {% endif %}
+  </dl>
+  {% endif %}
+</section>
+{% if profile_missing %}<div class="notice panel-section">{% t 'complete_profile' %} <a href="{% url 'profile' %}">{% t 'account' %}</a></div>{% endif %}
+<div class="dashboard-metrics">
+  <article class="card mini-stat"><div><small>{% t 'active_plan' %}</small><strong>{% if sub %}{{ sub.order.plan_name }}{% elif plan %}{{ plan|localname:lang }}{% else %}—{% endif %}</strong></div></article>
+  <article class="card mini-stat"><div><small>{% t 'remaining' %}</small><strong>{{ remaining }}</strong></div></article>
+  <article class="card mini-stat"><div><small>{% t 'ready' %}</small><strong>{{ ready_count }}</strong></div></article>
+</div>
+<section class="panel-section">
+  <div class="section-head"><h2>{% if user.role == 'teacher' %}{% t 'teacher_tools' %}{% else %}{% t 'student_tools' %}{% endif %}</h2></div>
+  {% include 'product_grid.html' %}
+</section>
+<section class="panel-section">
+  <div class="section-head spread"><h2>{% t 'recent' %}</h2><a class="button quiet" href="{% url 'works' %}">{% t 'works' %}</a></div>
+  {% include 'work_list.html' %}
+</section>
+{% endblock %}

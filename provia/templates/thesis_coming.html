@@ -1,0 +1,9 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'thesis' %} · PROVIA{% endblock %}
+{% block panel %}
+<section class="card form-stack narrow">
+    <h1>{% t 'thesis' %}</h1>
+    <p>{% t 'thesis_paused' %}</p>
+    <div><a class="button primary" href="{% url 'new' %}">{% t 'new' %} →</a></div>
+</section>
+{% endblock %}

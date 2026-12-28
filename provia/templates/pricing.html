@@ -1,0 +1,18 @@
+{% load provia_tags %}
+<div class="pricing">
+{% for plan in plans %}
+<article class="card price-card {% if plan.code == 'pro' %}featured{% endif %}">
+  <h3>{{ plan|localname:lang }}</h3>
+  <div class="price">{{ plan.price|money }} <small>{% t 'currency' %}</small></div>
+  <p>{% if plan.price %}{% if plan.days == 30 %}{% t 'per_month' %}{% else %}{{ plan.days }} {% t 'days' %}{% endif %}{% else %}{% t 'lifetime' %}{% endif %}</p>
+  <ul><li>{% t 'quota' %} <b>{{ plan.quota }}</b></li><li>{% t 'own_design_feature' %}</li><li>UZ / RU / EN · DOCX / PPTX</li></ul>
+  {% if user.is_authenticated and plan.price and site_config.sales_enabled %}
+    <form method="post" action="{% url 'buy' plan.code %}">{% csrf_token %}<button class="button primary" type="submit">{% t 'buy' %}</button></form>
+  {% elif not plan.price %}
+    <a class="button secondary" href="{% if user.is_authenticated %}{% url 'new' %}{% else %}{% url 'access' %}{% endif %}">{% t 'start_free' %}</a>
+  {% elif site_config.sales_enabled %}
+    <a class="button primary" href="{% url 'access' %}">{% t 'signup' %}</a>
+  {% else %}<p>{% t 'unavailable' %}</p>{% endif %}
+</article>
+{% empty %}<p class="notice">{% t 'empty' %}</p>{% endfor %}
+</div>

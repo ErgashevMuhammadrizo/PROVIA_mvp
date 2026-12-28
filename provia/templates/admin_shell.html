@@ -1,0 +1,17 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block crumb %}{% t 'admin' %}{% endblock %}
+{% block navigation %}
+<a {% if request.resolver_match.url_name == 'control' %}aria-current="page"{% endif %} href="{% url 'control' %}"><i aria-hidden="true">⌂</i>{% t 'control' %}</a>
+<a {% if request.resolver_match.kwargs.section == 'users' %}aria-current="page"{% endif %} href="{% url 'control_list' 'users' %}"><i aria-hidden="true">◎</i>{% t 'users' %}</a>
+<a {% if request.resolver_match.kwargs.section == 'works' %}aria-current="page"{% endif %} href="{% url 'admin_documents' %}"><i aria-hidden="true">▤</i>{% t 'project_documents' %}</a>
+<a {% if request.resolver_match.kwargs.section == 'generations' %}aria-current="page"{% endif %} href="{% url 'control_list' 'generations' %}"><i aria-hidden="true">↻</i>{% t 'generation_jobs' %}</a>
+<a {% if request.resolver_match.kwargs.section == 'plans' %}aria-current="page"{% endif %} href="{% url 'control_list' 'plans' %}"><i aria-hidden="true">✦</i>{% t 'plans' %}</a>
+<a {% if request.resolver_match.url_name == 'payments' %}aria-current="page"{% endif %} href="{% url 'payments' %}"><i aria-hidden="true">▱</i>{% t 'orders' %}</a>
+<a {% if request.resolver_match.kwargs.section == 'subscriptions' %}aria-current="page"{% endif %} href="{% url 'control_list' 'subscriptions' %}"><i aria-hidden="true">◷</i>{% t 'billing' %}</a>
+<a {% if request.resolver_match.kwargs.section == 'tickets' %}aria-current="page"{% endif %} href="{% url 'control_list' 'tickets' %}"><i aria-hidden="true">✉</i>{% t 'support' %}</a>
+<a {% if request.resolver_match.url_name == 'control_settings' %}aria-current="page"{% endif %} href="{% url 'control_settings' %}"><i aria-hidden="true">⚙</i>{% t 'settings' %}</a>
+<a {% if request.resolver_match.kwargs.section == 'notifications' %}aria-current="page"{% endif %} href="{% url 'control_list' 'notifications' %}"><i aria-hidden="true">◌</i>{% t 'admin_notices' %}</a>
+{% endblock %}
+{% block side_bottom %}
+<a class="side-plan" href="{% url 'workspace' %}">← {% t 'account' %}</a>
+{% endblock %}

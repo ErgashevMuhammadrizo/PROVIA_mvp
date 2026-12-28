@@ -1,0 +1,9 @@
+{% load provia_tags %}
+<div class="card table-wrap"><table>
+  <thead><tr><th>{% t 'project_topic' %}</th><th>{% t 'work_type' %}</th><th>{% t 'languages' %}</th><th>{% t 'status' %}</th><th>{% t 'date' %}</th></tr></thead>
+  <tbody>
+  {% for work in works %}
+    <tr><td><a href="{% url 'thesis' work.pk %}">{{ work.topic }}</a></td><td>{% t work.kind %}</td><td>{{ work.language|upper }}</td><td><span class="status {{ work.status }}">{{ work.status|state:lang }}</span></td><td>{{ work.created|date:"d.m.Y H:i" }}</td></tr>
+  {% empty %}<tr><td colspan="5">{% t 'empty' %}</td></tr>{% endfor %}
+  </tbody>
+</table></div>

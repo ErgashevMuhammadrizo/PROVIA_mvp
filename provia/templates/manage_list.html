@@ -1,0 +1,32 @@
+{% extends 'admin_shell.html' %}{% load provia_tags %}
+{% block title %}{% t title_key %} · PROVIA{% endblock %}
+{% block panel %}
+<div class="section-head spread"><h1>{% t title_key %}</h1>{% if can_create %}<a class="button primary" href="{% url 'control_add' section %}">＋ {% t 'add' %}</a>{% endif %}</div>
+<form method="get" class="actions filterbar">
+  <input name="q" value="{{ query }}" maxlength="100" aria-label="{% t 'search' %}" placeholder="{% t 'search' %}">
+  {% if states %}
+    <select name="state" aria-label="{% t 'job_state' %}">
+      <option value="">{% t 'all_states' %}</option>
+      {% for option in states %}<option value="{{ option }}"{% if option == state %} selected{% endif %}>{% t option %}</option>{% endfor %}
+    </select>
+  {% endif %}
+  <button class="button secondary">{% t 'search' %}</button>
+  {% if query or state %}<a href="{% url 'control_list' section %}">{% t 'clear' %}</a>{% endif %}
+</form>
+<div class="card table-wrap"><table>
+  <thead><tr>{% for label in columns %}<th scope="col">{{ label }}</th>{% endfor %}<th scope="col">{% t 'manage' %}</th></tr></thead>
+  <tbody>
+    {% for obj, cells in rows %}<tr>
+      {% for value in cells %}<td>{{ value|default_if_none:'—' }}</td>{% endfor %}
+      <td>{% if section == 'users' and not obj.is_staff %}<a class="button quiet" href="{% url 'user_activity' obj.pk %}">{% t 'open' %}</a>{% elif section == 'works' %}<a class="button quiet" href="{% url 'control_work' obj.pk %}">{% t 'open' %}</a>{% else %}<a class="button quiet" href="{% url 'control_edit' section obj.pk %}">{% t 'open' %}</a>{% endif %}</td>
+    </tr>{% empty %}<tr><td colspan="{{ columns|length|add:1 }}">{% t 'empty' %}</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% if page.has_other_pages %}
+<nav class="panel-section actions" aria-label="{% t 'pages' %}">
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&amp;q={{ query|urlencode }}&amp;state={{ state|urlencode }}" class="button secondary">← {% t 'back' %}</a>{% endif %}
+  <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}&amp;q={{ query|urlencode }}&amp;state={{ state|urlencode }}" class="button secondary">{% t 'next' %} →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

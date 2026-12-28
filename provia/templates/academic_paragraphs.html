@@ -1,0 +1,2 @@
+{% load provia_tags %}
+{% for entry in entries %}<p>{{ entry.text }}{% for id in entry.refs %} <a href="#source-{{ id }}">[{{ id }}]</a>{% endfor %}</p>{% endfor %}

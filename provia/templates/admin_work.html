@@ -1,0 +1,20 @@
+{% extends 'admin_shell.html' %}{% load provia_tags %}
+{% block title %}{{ work.topic }} · PROVIA{% endblock %}
+{% block panel %}
+<div class="section-head">
+  <a href="{% url 'user_activity' work.user_id %}">{{ work.user }}</a>
+  <h1>{{ work.topic }}</h1>
+  <div class="actions"><span class="status {{ work.status }}">{{ work.status|state:lang }}</span><span class="status">{% t work.kind %}, {{ spec.format }}</span><span class="status">{{ work.created|date:"d.m.Y H:i" }}</span></div>
+  <div class="actions">
+    {% if work.status == 'ready' %}<a class="button primary" href="{% url 'control_docx' work.pk %}">{% t 'download' %} {{ spec.format }}</a>
+      {% if work.kind == 'quiz' or work.kind == 'crossword' %}<a class="button secondary" href="{% url 'control_answers' work.pk %}">{% t 'answer_key' %}</a>{% endif %}{% endif %}
+    {% if work.reference_document %}<a class="button secondary" href="{% url 'control_reference' work.pk %}">{% t 'uploaded_sample' %}</a>{% endif %}
+    <a class="button quiet" href="{% url 'control_edit' 'works' work.pk %}">{% t 'manage' %}</a>
+  </div>
+</div>
+{% if work.brief %}<section class="card panel-section"><h2>{% t 'brief' %}</h2><p>{{ work.brief|linebreaksbr }}</p></section>{% endif %}
+{% if work.error %}<div class="notice error">{{ work.error|state:lang }}</div>{% endif %}
+{% if work.status != 'ready' %}<p class="notice">{% t 'no_content_yet' %}</p>
+{% elif work.kind == 'thesis' %}<div class="reader">{% for label, value in fields %}<section class="card"><h2>{{ label }}</h2><p>{{ value|linebreaksbr }}</p></section>{% endfor %}</div>
+{% else %}{% include 'work_content.html' with editable=False %}{% endif %}
+{% endblock %}

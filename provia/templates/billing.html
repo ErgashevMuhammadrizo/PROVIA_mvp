@@ -1,0 +1,18 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'billing' %} · PROVIA{% endblock %}
+{% block crumb %}{% t 'billing' %}{% endblock %}
+{% block panel %}
+<div class="section-head spread"><h1>{% t 'billing' %}</h1><a class="button primary" href="{% url 'plans' %}">{% t 'plans' %} →</a></div>
+{% if subscriptions %}
+<section class="dashboard-metrics">
+  {% for sub in subscriptions %}<article class="card"><h3>{{ sub.order.plan_name }}</h3><p>{% t 'starts' %} · {{ sub.starts|date:"d.m.Y H:i" }}</p><p>{% t 'valid_until' %} · {{ sub.ends|date:"d.m.Y H:i" }}</p></article>{% endfor %}
+</section>
+{% endif %}
+<div class="card table-wrap"><table>
+<thead><tr><th>{% t 'order' %}</th><th>{% t 'amount' %}</th><th>{% t 'status' %}</th><th>{% t 'date' %}</th></tr></thead>
+<tbody>
+{% for order in orders %}
+<tr><td><a href="{% url 'order' order.pk %}">#{{ order.pk }} · {{ order.plan_name }}</a></td><td>{{ order.price|money }} {% t 'currency' %}</td><td><span class="status {{ order.status }}">{{ order.status|state:lang }}</span></td><td>{{ order.created|date:"d.m.Y H:i" }}</td></tr>
+{% empty %}<tr><td colspan="4">{% t 'empty' %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

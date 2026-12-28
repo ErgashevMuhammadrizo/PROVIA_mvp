@@ -1,0 +1,28 @@
+{% load provia_tags %}
+{% if not role_locked %}
+<fieldset class="role-picker">
+  <legend>{% t 'select_role' %}</legend>
+  <label><input type="radio" name="role" value="student" required {% if values.role == 'student' %}checked{% endif %}><strong>{% t 'student' %}</strong><span>{% t 'student_hint' %}</span></label>
+  <label><input type="radio" name="role" value="teacher" {% if values.role == 'teacher' %}checked{% endif %}><strong>{% t 'teacher' %}</strong><span>{% t 'teacher_hint' %}</span></label>
+</fieldset>
+{% else %}<input type="hidden" name="role" value="{{ values.role }}">{% endif %}
+<fieldset class="role-fields" data-role-fields="student">
+  <label>{% t 'institution' %}<input name="institution" value="{{ values.institution }}" required maxlength="200" placeholder="{% t 'institution_placeholder' %}"></label>
+  <label>{% t 'field_of_study' %}<input name="field_of_study" value="{{ values.field_of_study }}" required maxlength="150" placeholder="{% t 'field_placeholder' %}"></label>
+  <div class="form-grid">
+    <label>{% t 'academic_level' %}<select name="academic_level" required>
+      <option value="">{% t 'select_level' %}</option>
+      {% for level in levels %}<option value="{{ level }}" {% if values.academic_level == level %}selected{% endif %}>{% t level %}</option>{% endfor %}
+    </select></label>
+    <label>{% t 'course' %}<input name="course" value="{{ values.course }}" required maxlength="20" placeholder="2"></label>
+  </div>
+  <label>{% t 'group' %}<input name="group" value="{{ values.group }}" maxlength="40"></label>
+</fieldset>
+<fieldset class="role-fields" data-role-fields="teacher">
+  <label>{% t 'institution' %}<input name="institution" value="{{ values.institution }}" required maxlength="200" placeholder="{% t 'institution_placeholder' %}"></label>
+  <label>{% t 'subject_expertise' %}<input name="subject_expertise" value="{{ values.subject_expertise }}" required maxlength="150" placeholder="{% t 'subject_placeholder' %}"></label>
+  <div class="form-grid">
+    <label>{% t 'department' %}<input name="department" value="{{ values.department }}" maxlength="150"></label>
+    <label>{% t 'position' %}<input name="position" value="{{ values.position }}" maxlength="100"></label>
+  </div>
+</fieldset>

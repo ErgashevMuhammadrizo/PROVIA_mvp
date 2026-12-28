@@ -1,0 +1,48 @@
+{% extends 'admin_shell.html' %}{% load provia_tags %}
+{% block title %}{% t 'admin' %} · PROVIA{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t 'control' %}</h1></div>
+<div class="dashboard-metrics four">
+  <a href="{% url 'control_list' 'users' %}" class="card mini-stat"><div><small>{% t 'users' %}</small><strong>{{ counts.users }}</strong></div></a>
+  <a href="{% url 'admin_documents' %}" class="card mini-stat"><div><small>{% t 'project_documents' %}</small><strong>{{ counts.works }}</strong></div></a>
+  <div class="card mini-stat"><div><small>{% t 'ready' %}</small><strong>{{ counts.ready }}</strong></div></div>
+  <a href="{% url 'payments' %}" class="card mini-stat"><div><small>{% t 'review' %}</small><strong>{{ counts.review }}</strong></div></a>
+</div>
+
+<div class="dashboard-metrics panel-section">
+  <div class="card mini-stat"><div><small>{% t 'students' %}</small><strong>{{ counts.students }}</strong></div></div>
+  <div class="card mini-stat"><div><small>{% t 'teachers' %}</small><strong>{{ counts.teachers }}</strong></div></div>
+</div>
+
+<section class="card chart-card panel-section">
+  <h2>{% t 'stats' %}</h2>
+  <ol class="column-chart" aria-label="{% t 'stats' %}">
+    {% for entry in activity %}<li><div class="column-track"><div class="column" style="--height:{{ entry.height }}%" title="{{ entry.day|date:'d.m' }} · {{ entry.count }}"><span class="sr-only">{{ entry.count }}</span></div></div><time datetime="{{ entry.day|date:'Y-m-d' }}">{{ entry.day|date:"d.m" }}</time></li>{% endfor %}
+  </ol>
+</section>
+
+{% if recent_users %}
+<section class="panel-section">
+  <div class="section-head spread"><h2>{% t 'recent_users' %}</h2><a class="button quiet" href="{% url 'control_list' 'users' %}">{% t 'all_users' %}</a></div>
+  <div class="card table-wrap"><table><thead><tr><th>{% t 'username' %}</th><th>{% t 'role' %}</th><th>{% t 'admin_joined' %}</th><th>{% t 'actions' %}</th></tr></thead><tbody>
+  {% for member in recent_users %}
+    <tr>
+      <td><a href="{% url 'user_activity' member.pk %}">{{ member.get_full_name|default:member.username }}</a></td>
+      <td>{% t member.role %}</td>
+      <td>{{ member.date_joined|date:"d.m.Y H:i" }}</td>
+      <td><a href="{% url 'user_activity' member.pk %}" class="button quiet">{% t 'view_activity' %}</a></td>
+    </tr>
+  {% endfor %}
+  </tbody></table></div>
+</section>
+{% endif %}
+
+<section class="panel-section">
+  <div class="section-head spread"><h2>{% t 'orders' %}</h2><a class="button quiet" href="{% url 'payments' %}">{% t 'manage' %}</a></div>
+  <div class="card table-wrap"><table><thead><tr><th>{% t 'order' %}</th><th>{% t 'users' %}</th><th>{% t 'amount' %}</th><th>{% t 'status' %}</th></tr></thead><tbody>
+  {% for order in recent_orders %}
+    <tr><td><a href="{% url 'payments' %}#{{ order.pk }}">#{{ order.pk }} · {{ order.plan_name }}</a></td><td>{{ order.user }}</td><td>{{ order.price|money }} {% t 'currency' %}</td><td><span class="status {{ order.status }}">{{ order.status|state:lang }}</span></td></tr>
+  {% empty %}<tr><td colspan="4">{% t 'empty' %}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

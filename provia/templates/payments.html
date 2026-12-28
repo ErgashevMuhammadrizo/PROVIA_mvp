@@ -1,0 +1,41 @@
+{% extends 'admin_shell.html' %}{% load provia_tags %}
+{% block title %}{% t 'orders' %} · PROVIA{% if history.has_other_pages %}
+<nav class="panel-section actions" aria-label="{% t 'pages' %}">
+  {% if history.has_previous %}<a class="button secondary" href="?page={{ history.previous_page_number }}">← {% t 'back' %}</a>{% endif %}
+  <span>{{ history.number }} / {{ history.paginator.num_pages }}</span>
+  {% if history.has_next %}<a class="button secondary" href="?page={{ history.next_page_number }}">{% t 'next' %} →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t 'orders' %}</h1><p>{% t 'review_hint' %}</p></div>
+<section class="panel-section">
+  <h2>{% t 'review' %}</h2>
+  {% for order in pending %}
+  <article class="card payment-card" id="{{ order.pk }}">
+    <div class="spread"><h3>#{{ order.pk }} · {{ order.plan_name }}</h3><span class="status {% if order.submitted < cutoff %}failed{% else %}review{% endif %}">{% if order.submitted < cutoff %}{% t 'overdue' %}{% else %}{{ order.submitted|date:"d.m.Y H:i" }}{% endif %}</span></div>
+    <p>{{ order.user }}{% if order.user.phone %} · {{ order.user.phone }}{% endif %} · {{ order.price|money }} {% t 'currency' %}</p>
+    <a class="button secondary" href="{% url 'receipt' order.pk %}">{% t 'receipt' %} ↓</a>
+    <form method="post" action="{% url 'payment_decision' order.pk %}" class="form-stack">{% csrf_token %}
+      <label>{% t 'reason' %}<input name="notes" maxlength="300"></label>
+      <div class="actions"><button class="button primary" name="action" value="approve">{% t 'approve' %}</button><button class="button danger" name="action" value="reject">{% t 'reject' %}</button></div>
+    </form>
+  </article>
+  {% empty %}<div class="notice">{% t 'empty' %}</div>{% endfor %}
+</section>
+<section class="panel-section">
+  <h2>{% t 'orders' %}</h2>
+  <div class="card table-wrap"><table><thead><tr><th>{% t 'order' %}</th><th>{% t 'users' %}</th><th>{% t 'amount' %}</th><th>{% t 'status' %}</th><th>{% t 'receipt' %}</th></tr></thead><tbody>
+  {% for order in history %}
+    <tr id="{{ order.pk }}"><td>#{{ order.pk }} · {{ order.plan_name }}</td><td>{{ order.user }}</td><td>{{ order.price|money }} {% t 'currency' %}</td><td><span class="status {{ order.status }}">{{ order.status|state:lang }}</span>{% if order.notes %}<br>{{ order.notes }}{% endif %}{% if order.reviewed_by_telegram_id %}<br>Telegram · {{ order.reviewed_by_telegram_id }}{% elif order.reviewer %}<br>{{ order.reviewer.username }}{% endif %}</td><td>{% if order.receipt_id %}<a href="{% url 'receipt' order.pk %}">{% t 'receipt' %} ↓</a>{% else %}—{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="5">{% t 'empty' %}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% if history.has_other_pages %}
+<nav class="panel-section actions" aria-label="{% t 'pages' %}">
+  {% if history.has_previous %}<a class="button secondary" href="?page={{ history.previous_page_number }}">← {% t 'back' %}</a>{% endif %}
+  <span>{{ history.number }} / {{ history.paginator.num_pages }}</span>
+  {% if history.has_next %}<a class="button secondary" href="?page={{ history.next_page_number }}">{% t 'next' %} →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

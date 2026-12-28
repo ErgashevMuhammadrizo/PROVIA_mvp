@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% load provia_tags %}
+{% block body_class %}public-home{% endblock %}
+{% block title %}{% t page %} · PROVIA{% endblock %}
+{% block main %}
+<div class="wrap home-section">
+  <div class="section-head"><h1>{% t page %}</h1></div>
+  {% if page == 'services' %}
+    {% include 'product_grid.html' %}
+  {% elif page == 'about' %}
+    <p class="about-copy">{% t 'about_copy' %}</p>
+    <div class="actions panel-section"><a class="button primary" href="{% url 'services' %}">{% t 'services' %} →</a></div>
+  {% elif page == 'help' %}
+    {% include 'faq.html' %}
+    <div class="actions panel-section"><a class="button secondary" href="{% url 'support' %}">{% t 'support' %} →</a></div>
+  {% endif %}
+</div>
+{% endblock %}

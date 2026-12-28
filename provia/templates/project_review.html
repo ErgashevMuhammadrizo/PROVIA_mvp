@@ -1,0 +1,30 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block panel %}
+<div class="section-head">
+  <h1>{% if page == 'quality' %}{% t 'quality' %}{% else %}{% t 'source_library' %}{% endif %}</h1>
+  {% if page == 'quality' %}<p>{% t 'quality_scope' %}</p>{% endif %}
+</div>
+<div class="reader">
+  {% for work, review in reviews %}
+    <article class="card">
+      <h2><a href="{% url 'thesis' work.pk %}">{{ work.topic }}</a></h2>
+      {% if page == 'quality' %}
+        <dl>{% for key, count in review.items %}<dt>{% t key %}</dt><dd>{{ count }}</dd>{% endfor %}</dl>
+      {% else %}
+        <ol>{% for source in review %}
+          <li>{{ source.title }} · <a href="{% url 'thesis' work.pk %}#source-{{ forloop.counter }}">{{ source.origin }} ↗</a></li>
+        {% endfor %}</ol>
+      {% endif %}
+    </article>
+  {% empty %}
+    <p class="card">{% t 'review_empty' %}</p>
+  {% endfor %}
+</div>
+{% if results.has_other_pages %}
+<nav class="actions panel-section" aria-label="{% t 'pages' %}">
+  {% if results.has_previous %}<a class="button secondary" href="?page={{ results.previous_page_number }}">← {% t 'back' %}</a>{% endif %}
+  <span>{{ results.number }} / {{ results.paginator.num_pages }}</span>
+  {% if results.has_next %}<a class="button secondary" href="?page={{ results.next_page_number }}">{% t 'next' %} →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

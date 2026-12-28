@@ -1,0 +1,19 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'new' %} · PROVIA{% endblock %}
+{% block crumb %}{% t 'new' %}{% endblock %}
+{% block panel %}
+<div class="section-head spread"><div><div class="actions"><a href="{% url 'new' %}">{% t 'back' %}</a><span class="status">{{ spec.format }}</span></div><h1>{% t kind %}</h1><p>{% t kind|add:'_summary' %}</p></div><span class="status">{% t 'remaining' %} · {{ remaining }}</span></div>
+{% if not enabled %}<div class="notice error">{% t 'setup_error' %}</div>{% endif %}
+{% if not remaining %}<div class="notice">{% t 'quota_error' %} <a href="{% url 'plans' %}">{% t 'plans' %} →</a></div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card form-stack document-form">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+  {% for field in form.visible_fields %}
+    <div class="field {% if field.name == 'reference_document' %}full upload{% elif field.name == 'reference_topic' %}full{% elif field.name == 'topic' or field.name == 'brief' or field.name == 'dois' or field.name == 'search_terms' %}full{% endif %}">
+      {{ field.label_tag }}{{ field }}{% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}{{ field.errors }}
+    </div>
+  {% endfor %}
+  {% if enabled and remaining %}<div class="full"><p class="form-source-note">{% t 'source_form_note' %}</p><button type="submit" class="button primary">{% t 'create_action' %}</button></div>{% endif %}
+</form>
+{% endblock %}

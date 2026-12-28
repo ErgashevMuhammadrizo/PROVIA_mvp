@@ -1,0 +1,41 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{{ work.topic }} · PROVIA{% endblock %}
+{% block crumb %}<a href="{% url 'works' %}">{% t 'works' %}</a>{% endblock %}
+{% block panel %}
+<div class="section-head">
+    <div class="actions"><span class="status {{ work.status }}" id="job-label">{{ work.status|state:lang }}</span><span class="status">{% t work.kind %} · {{ spec.format }}</span></div>
+    <h1>{{ work.topic }}</h1>
+    <div class="actions">
+        {% if work.status == 'ready' %}
+        {% if essay or work.kind == 'presentation' %}<a class="button secondary" href="{% url 'project_versions' work.pk %}">{% t 'project_history' %}</a>{% endif %}
+        <a class="button primary" href="{% url 'download' work.pk %}">{% t 'download' %} {{ spec.format }}</a>
+        {% if work.kind == 'quiz' %}<a class="button secondary" href="{% url 'practice_quiz' work.pk %}">{% t 'practice_quiz' %}</a>{% endif %}
+        {% if work.kind == 'quiz' or work.kind == 'crossword' %}<a class="button secondary" href="{% url 'download_answers' work.pk %}">{% t 'answer_key' %}</a>{% endif %}
+        {% endif %}
+        <form method="post" action="{% url 'thesis_action' work.pk %}">{% csrf_token %}
+            {% if work.archived %}<button class="button quiet" name="action" value="restore">{% t 'restore' %}</button>
+            {% else %}<button class="button quiet" name="action" value="archive">{% t 'archive' %}</button>{% endif %}
+        </form>
+    </div>
+</div>
+
+{% if work.status == 'ready' %}
+{% if work.reference_document %}<p class="notice">{% t 'design_applied' %}</p>{% endif %}
+{% include 'work_content.html' with editable=True %}
+{% elif work.status == 'failed' or work.status == 'cancelled' %}
+{% if work.error %}<div class="notice error">{{ work.error|state:lang }}</div>{% endif %}
+<div class="actions panel-section">
+    {% if work.error != 'source_error' %}<form method="post" action="{% url 'thesis_action' work.pk %}">{% csrf_token %}<button name="action" value="retry" class="button secondary">{% t 'retry' %}</button></form>{% endif %}
+    {% if work.error == 'source_error' %}<a class="button primary" href="{% url 'revise_sources' work.pk %}">{% t 'revise_sources' %}</a>{% endif %}
+</div>
+{% else %}
+<div class="card form-stack" data-job-poll="{% url 'thesis_status' work.pk %}">
+    <label for="job-progress">{% t 'generation_hint' %}</label>
+    <progress id="job-progress" max="100" value="{{ work.stage }}"></progress>
+    <span id="job-percent" aria-live="polite">{{ work.stage }}%</span>
+    <form method="post" action="{% url 'thesis_action' work.pk %}">{% csrf_token %}
+        <button name="action" value="cancel" class="button danger">{% t 'cancel_generation' %}</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

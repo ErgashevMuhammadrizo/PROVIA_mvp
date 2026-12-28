@@ -1,0 +1,27 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'project_history' %} · PROVIA{% endblock %}
+{% block crumb %}<a href="{% url 'thesis' work.pk %}">{{ work.topic }}</a>{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t 'project_history' %}</h1><p>{% t 'project_history_help' %}</p></div>
+<div class="reader">
+{% for version in versions %}
+  <article class="card">
+    <div class="spread">
+      <time datetime="{{ version.created|date:'c' }}">{{ version.created|date:"d.m.Y H:i:s" }}</time>
+      <form method="post">{% csrf_token %}
+        <input type="hidden" name="version" value="{{ version.pk }}">
+        <input type="hidden" name="revision" value="{{ revision }}">
+        <button class="button secondary">{% t 'restore' %}</button>
+      </form>
+    </div>
+  </article>
+{% empty %}<p class="card">{% t 'project_history_empty' %}</p>{% endfor %}
+</div>
+{% if versions.has_other_pages %}
+<nav class="panel-section actions" aria-label="{% t 'pages' %}">
+  {% if versions.has_previous %}<a class="button secondary" href="?page={{ versions.previous_page_number }}">← {% t 'back' %}</a>{% endif %}
+  <span>{{ versions.number }} / {{ versions.paginator.num_pages }}</span>
+  {% if versions.has_next %}<a class="button secondary" href="?page={{ versions.next_page_number }}">{% t 'next' %} →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

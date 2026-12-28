@@ -1,0 +1,12 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'revise_sources' %} · PROVIA{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t 'revise_sources' %}</h1><p>{{ work.topic }}</p></div>
+<form method="post" class="card narrow form-stack">
+    {% csrf_token %}{{ form.as_div }}
+    <div class="actions">
+        <button class="button primary">{% t 'retry' %} →</button>
+        <a class="button quiet" href="{% url 'thesis' work.pk %}">{% t 'back' %}</a>
+    </div>
+</form>
+{% endblock %}

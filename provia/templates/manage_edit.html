@@ -1,0 +1,26 @@
+{% extends 'admin_shell.html' %}{% load provia_tags %}
+{% block title %}{% t title_key %} · PROVIA{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t title_key %}</h1></div>
+{% if section != 'settings' %}<div class="actions panel-section"><a class="button secondary" href="{% url 'control_list' section %}">← {% t 'back' %}</a>
+{% if section == 'works' and obj.status == 'ready' %}<a class="button secondary" href="{% url 'control_docx' obj.pk %}">{% t 'download' %} ↓</a>{% endif %}</div>{% endif %}
+{% if details %}<dl class="card record-details">{% for label, value in details %}<div><dt>{{ label }}</dt><dd>{{ value|default_if_none:'—' }}</dd></div>{% endfor %}</dl>{% endif %}
+{% if form %}
+<form method="post" class="card form-stack narrow panel-section">{% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+  <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>
+  {% endfor %}
+  <div><button class="button primary">{% t 'save' %}</button></div>
+</form>
+{% endif %}
+{% if can_delete %}
+<details class="card narrow panel-section">
+  <summary>{% t 'delete_record' %}</summary>
+  <form method="post" class="form-stack panel-section">{% csrf_token %}
+    <label class="confirm-delete"><input type="checkbox" name="confirm_delete" value="yes" required> {% t 'confirm_delete' %}</label>
+    <div><button class="button danger" name="action" value="delete">{% t 'delete_record' %}</button></div>
+  </form>
+</details>
+{% endif %}
+{% endblock %}

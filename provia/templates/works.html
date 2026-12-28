@@ -1,0 +1,30 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'works' %} · PROVIA{% endblock %}
+{% block crumb %}{% t 'works' %}{% endblock %}
+{% block panel %}
+<div class="section-head spread"><h1>{% t 'works' %}</h1><a class="button primary" href="{% url 'new' %}">＋ {% t 'new' %}</a></div>
+<form method="get" class="actions filterbar">
+    {% if archived %}<input type="hidden" name="archived" value="1">{% endif %}
+    <input type="search" name="q" value="{{ query }}" maxlength="100" aria-label="{% t 'search' %}" placeholder="{% t 'search' %}">
+    <select name="sort" aria-label="{% t 'sort_projects' %}">
+        <option value="newest">{% t 'newest' %}</option>
+        <option value="oldest"{% if sort == 'oldest' %} selected{% endif %}>{% t 'oldest' %}</option>
+        <option value="title"{% if sort == 'title' %} selected{% endif %}>{% t 'title_order' %}</option>
+    </select>
+    <select name="kind" aria-label="{% t 'work_type' %}">
+        <option value="">{% t 'all_work_types' %}</option>
+        {% for code, spec in work_types.items %}<option value="{{ code }}"{% if kind == code %} selected{% endif %}>{% t code %}</option>{% endfor %}
+        {% if user.role != 'teacher' %}<option value="thesis"{% if kind == 'thesis' %} selected{% endif %}>{% t 'thesis' %}</option>{% endif %}
+    </select>
+    <button class="button secondary">{% t 'search' %}</button>
+    <a class="button quiet" href="?kind={{ kind|urlencode }}&amp;q={{ query|urlencode }}&amp;sort={{ sort|urlencode }}{% if not archived %}&amp;archived=1{% endif %}">{% if archived %}{% t 'works' %}{% else %}{% t 'archived' %}{% endif %} →</a>
+</form>
+{% include 'work_list.html' %}
+{% if page.has_other_pages %}
+<nav class="actions panel-section" aria-label="{% t 'pages' %}">
+    {% if page.has_previous %}<a class="button secondary" href="?page={{ page.previous_page_number }}&amp;kind={{ kind|urlencode }}&amp;q={{ query|urlencode }}&amp;sort={{ sort|urlencode }}{% if archived %}&amp;archived=1{% endif %}">← {% t 'back' %}</a>{% endif %}
+    <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="button secondary" href="?page={{ page.next_page_number }}&amp;kind={{ kind|urlencode }}&amp;q={{ query|urlencode }}&amp;sort={{ sort|urlencode }}{% if archived %}&amp;archived=1{% endif %}">{% t 'next' %} →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

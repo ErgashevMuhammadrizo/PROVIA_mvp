@@ -1,0 +1,79 @@
+x-django: &django
+  image: provia:local
+  build: .
+  env_file: .env
+  environment:
+    PGDATABASE: ${PGDATABASE:-provia}
+    PGUSER: ${PGUSER:-provia}
+    PGPASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+    PGHOST: db
+    PGPORT: 5432
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-provia}
+      POSTGRES_USER: ${PGUSER:-provia}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  migrate:
+    <<: *django
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py collectstatic --noinput"]
+    volumes:
+      - static:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *django
+    volumes:
+      - media:/app/private_media
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *django
+    volumes:
+      - media:/app/private_media
+    restart: unless-stopped
+    command: ["python", "manage.py", "provia_worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  bot:
+    <<: *django
+    profiles: ["telegram"]
+    restart: unless-stopped
+    command: ["python", "manage.py", "provia_bot"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  proxy:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - static:/srv/static:ro
+    depends_on:
+      - web
+
+volumes:
+  database:
+  static:
+  media:

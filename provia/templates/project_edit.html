@@ -1,0 +1,14 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'edit_section' %} · {{ work.topic }} · PROVIA{% endblock %}
+{% block crumb %}<a href="{% url 'thesis' work.pk %}">{{ work.topic }}</a>{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{{ heading }}</h1><p>{% t 'edit_reference_hint' %}</p></div>
+<form class="card form-stack" method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="actions">
+    <button class="button primary" type="submit">{% t 'save' %}</button>
+    <a class="button secondary" href="{% url 'thesis' work.pk %}">{% t 'back' %}</a>
+  </div>
+</form>
+{% endblock %}

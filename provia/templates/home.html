@@ -1,0 +1,41 @@
+{% extends 'base.html' %}{% load provia_tags %}
+{% block body_class %}public-home{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{% t 'hero_line' %}</h1>
+      <p>{% t 'hero_pitch' %}</p>
+      <div class="actions">
+        <a class="button gold large" href="{% if user.is_authenticated %}{% url 'new' %}{% else %}{% url 'access' %}{% endif %}">{% t 'new' %}</a>
+        <a class="button ghost large" href="#how">{% t 'how' %}</a>
+      </div>
+    </div>
+    <figure class="swap" aria-label="{% t 'swap_caption' %}">
+      <div class="sheet sheet-old"><i></i><strong>{% t 'swap_old' %}</strong><span></span><span></span><span></span></div>
+      <div class="sheet sheet-new"><i></i><strong>{% t 'swap_new' %}</strong><span></span><span></span><span></span></div>
+      <figcaption>{% t 'swap_caption' %}</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="wrap">
+  <section class="home-section" id="services">
+    <div class="section-head"><h2>{% t 'services' %}</h2><p>{% t 'choose_work_hint' %}</p></div>
+    {% include "product_grid.html" %}
+  </section>
+  <section class="home-section" id="how">
+    <div class="section-head"><h2>{% t 'how' %}</h2></div>
+    <ol class="steps">
+      <li><h3>{% t 'step1' %}</h3><p>{% t 'step1copy' %}</p></li>
+      <li><h3>{% t 'step2' %}</h3><p>{% t 'step2copy' %}</p></li>
+      <li><h3>{% t 'step3' %}</h3><p>{% t 'step3copy' %}</p></li>
+      <li><h3>{% t 'step4' %}</h3><p>{% t 'step4copy' %}</p></li>
+    </ol>
+  </section>
+  <section class="home-section">
+    <div class="section-head"><h2>{% t 'plans' %}</h2><p>{% t 'price_hint' %}</p></div>
+    {% include 'pricing.html' %}
+  </section>
+  <section class="home-section">{% include 'faq.html' %}</section>
+</div>
+{% endblock %}

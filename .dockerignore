@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!requirements.txt
+!manage.py
+!provia/
+!provia/**
+**/__pycache__
+**/*.pyc

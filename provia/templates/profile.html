@@ -1,0 +1,29 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'account' %} · PROVIA{% endblock %}
+{% block crumb %}{% t 'account' %}{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t 'account' %}</h1></div>
+{% if needs_password %}<div class="notice profile-notice" role="status">{% t 'setup_credentials' %}</div>{% endif %}
+<form method="post" class="profile-form">{% csrf_token %}
+  <section class="card form-stack">
+    <h2>{% t 'account' %}</h2>{{ profile_form.non_field_errors }}
+    {% for field in profile_form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+    {% if user.phone %}<label>{% t 'phone' %}<input value="{{ user.phone }}" readonly></label>{% endif %}
+  </section>
+  <section class="card form-stack">
+    <h2>{% if user.role == 'teacher' and role_locked %}{% t 'teacher_details' %}{% else %}{% t 'study_details' %}{% endif %}</h2>
+    {% if request.method == 'POST' %}{% include 'role_fields.html' with values=request.POST %}{% else %}{% include 'role_fields.html' with values=user %}{% endif %}
+  </section>
+  {% if not user.demo %}
+  <section class="card form-stack">
+    <h2>{% t 'password' %}</h2>
+    {% if not needs_password %}<p>{% t 'password_optional' %}</p>{% endif %}
+    {{ credentials.non_field_errors }}
+    {% for field in credentials %}<div class="field">
+      {{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<div class="field-help">{{ field.help_text|safe }}</div>{% endif %}
+    </div>{% endfor %}
+  </section>
+  {% endif %}
+  <div class="profile-save"><button class="button primary">{% t 'save' %}</button></div>
+</form>
+{% endblock %}

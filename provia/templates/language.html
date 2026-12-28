@@ -1,0 +1,16 @@
+{% load provia_tags %}
+<details class="language-menu" data-language-menu>
+  <summary aria-label="{% t 'select_lang' %}">
+    <span class="language-icon" aria-hidden="true"></span>
+    <span>{{ lang|upper }}</span><span class="language-chevron" aria-hidden="true"></span>
+  </summary>
+  <form method="post" action="{% url 'set_language' %}">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request_path }}">
+    {% for code, name in languages %}
+      <button type="submit" name="language" value="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>
+        <span class="language-code">{{ code|upper }}</span><span lang="{{ code }}">{{ name }}</span>
+        {% if code == lang %}<span class="language-check" aria-hidden="true">✓</span>{% endif %}
+      </button>
+    {% endfor %}
+  </form>
+</details>

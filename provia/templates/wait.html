@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% load provia_tags %}
+{% block main %}
+<div class="wrap auth-area"><section class="card auth">
+  <span class="metric-icon" aria-hidden="true">➤</span>
+  <h1>{% t 'wait' %}</h1>
+  {% if expired %}
+    <p>{% t 'expired' %}</p><a class="button primary" href="{% url 'access' %}">{% t 'back' %}</a>
+  {% else %}
+    <p>{{ attempt.phone }} · {% t 'access_hint' %}</p>
+    <div class="actions">
+      <a class="button primary" href="{{ bot_url }}" target="_blank" rel="noopener">{% t 'open_bot' %} ↗</a>
+      <form method="post" action="{% url 'finish_access' %}" data-access-poll="{% url 'check_access' %}" data-expired="{% t 'expired' %}">
+        {% csrf_token %}<button type="submit" class="button secondary">{% t 'poll' %}</button>
+      </form>
+    </div><p id="access-state" role="status"></p>
+  {% endif %}
+</section></div>
+{% endblock %}

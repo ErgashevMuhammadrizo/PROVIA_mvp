@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{% load static provia_tags %}
+{% block title %}{{ title }} | PROVIA{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'control.css' %}">{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'control' %}">PROVIA <span>· {% t 'control' %}</span></a></div>
+{% endblock %}
+{% block nav-global %}{% endblock %}

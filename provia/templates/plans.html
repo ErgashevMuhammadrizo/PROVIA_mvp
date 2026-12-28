@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% load provia_tags %}
+{% block body_class %}public-home{% endblock %}
+{% block title %}{% t 'plans' %} · PROVIA{% endblock %}
+{% block main %}<section class="wrap inner-page"><div class="section-head"><h1>{% t 'plans' %}</h1><p>{% t 'price_hint' %}</p></div>{% include 'pricing.html' %}</section>{% endblock %}

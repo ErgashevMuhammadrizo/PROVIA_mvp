@@ -1,0 +1,65 @@
+{% extends 'admin_shell.html' %}{% load provia_tags %}
+{% block title %}{{ person }} · PROVIA{% endblock %}
+{% block panel %}
+<div class="section-head spread">
+  <div><h1>{{ person.get_full_name|default:person.username }}</h1><p>{% t person.role %}{% if person.institution %}, {{ person.institution }}{% endif %}</p></div>
+  <a class="button secondary" href="{% url 'control_edit' 'users' person.pk %}">{% t 'edit_account' %}</a>
+</div>
+<dl class="card record-details">
+  <div><dt>{% t 'username' %}</dt><dd>{{ person.username }}</dd></div>
+  <div><dt>{% t 'phone' %}</dt><dd>{{ person.phone|default:"—" }}</dd></div>
+  {% if person.role == 'teacher' %}
+    <div><dt>{% t 'subject_expertise' %}</dt><dd>{{ person.subject_expertise|default:"—" }}</dd></div>
+    <div><dt>{% t 'department' %}</dt><dd>{{ person.department|default:"—" }}</dd></div>
+    <div><dt>{% t 'position' %}</dt><dd>{{ person.position|default:"—" }}</dd></div>
+  {% else %}
+    <div><dt>{% t 'field_of_study' %}</dt><dd>{{ person.field_of_study|default:"—" }}</dd></div>
+    <div><dt>{% t 'academic_level' %}</dt><dd>{% if person.academic_level %}{% t person.academic_level %}{% else %}—{% endif %}</dd></div>
+    <div><dt>{% t 'course' %}</dt><dd>{{ person.course|default:"—" }}</dd></div>
+    <div><dt>{% t 'group' %}</dt><dd>{{ person.group|default:"—" }}</dd></div>
+  {% endif %}
+  <div><dt>{% t 'admin_joined' %}</dt><dd>{{ person.date_joined|date:"d.m.Y H:i" }}</dd></div>
+  <div><dt>{% t 'admin_last_login' %}</dt><dd>{{ person.last_login|date:"d.m.Y H:i"|default:"—" }}</dd></div>
+</dl>
+<div class="dashboard-metrics four panel-section">
+  <article class="card mini-stat"><div><small>{% t 'total_works' %}</small><strong>{{ stats.total }}</strong></div></article>
+  <article class="card mini-stat"><div><small>{% t 'ready' %}</small><strong>{{ stats.ready }}</strong></div></article>
+  <article class="card mini-stat"><div><small>{% t 'in_progress' %}</small><strong>{{ stats.progress }}</strong></div></article>
+  <article class="card mini-stat"><div><small>{% t 'failed' %}</small><strong>{{ stats.failed }}</strong></div></article>
+</div>
+<section class="panel-section">
+  <h2>{% t 'all_works' %}</h2>
+  <nav class="actions tabs">
+    <a href="?" {% if not kind %}aria-current="true"{% endif %}>{% t 'all_work_types' %} {{ stats.total }}</a>
+    {% for value, count in kinds %}<a href="?kind={{ value }}" {% if kind == value %}aria-current="true"{% endif %}>{% t value %} {{ count }}</a>{% endfor %}
+  </nav>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>{% t 'project_topic' %}</th><th>{% t 'work_type' %}</th><th>{% t 'status' %}</th><th>{% t 'date' %}</th><th>{% t 'actions' %}</th></tr></thead>
+    <tbody>
+    {% for work in works %}
+      <tr><td><a href="{% url 'control_work' work.pk %}">{{ work.topic }}</a></td><td>{% t work.kind %}</td>
+        <td><span class="status {{ work.status }}">{{ work.status|state:lang }}</span></td><td>{{ work.created|date:"d.m.Y H:i" }}</td>
+        <td><div class="actions"><a href="{% url 'control_work' work.pk %}">{% t 'open' %}</a>{% if work.status == 'ready' %}<a href="{% url 'control_docx' work.pk %}">{% t 'download' %}</a>{% endif %}</div></td></tr>
+    {% empty %}<tr><td colspan="5">{% t 'empty' %}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% if page.has_other_pages %}<nav class="actions panel-section">
+    {% if page.has_previous %}<a class="button secondary" href="?page={{ page.previous_page_number }}&amp;kind={{ kind }}">{% t 'back' %}</a>{% endif %}
+    <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="button secondary" href="?page={{ page.next_page_number }}&amp;kind={{ kind }}">{% t 'next' %}</a>{% endif %}
+  </nav>{% endif %}
+</section>
+<section class="panel-section">
+  <h2>{% t 'orders' %}</h2>
+  <div class="card table-wrap"><table><thead><tr><th>{% t 'order' %}</th><th>{% t 'amount' %}</th><th>{% t 'status' %}</th><th>{% t 'date' %}</th></tr></thead><tbody>
+  {% for order in orders %}<tr><td><a href="{% url 'payments' %}#{{ order.pk }}">#{{ order.pk }} · {{ order.plan_name }}</a></td><td>{{ order.price|money }} {% t 'currency' %}</td><td><span class="status {{ order.status }}">{{ order.status|state:lang }}</span></td><td>{{ order.created|date:"d.m.Y" }}</td></tr>
+  {% empty %}<tr><td colspan="4">{% t 'empty' %}</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% if subscriptions %}<section class="panel-section"><h2>{% t 'billing' %}</h2><div class="card table-wrap"><table><tbody>
+  {% for sub in subscriptions %}<tr><td>{{ sub.order.plan_name }}</td><td>{{ sub.starts|date:"d.m.Y" }} – {{ sub.ends|date:"d.m.Y" }}</td><td><span class="status {% if sub.ends > now %}ready{% endif %}">{% if sub.ends > now %}{% t 'active' %}{% else %}{% t 'expired_plan' %}{% endif %}</span></td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+{% if tickets %}<section class="panel-section"><h2>{% t 'support' %}</h2><div class="reader">
+  {% for ticket in tickets %}<article class="card"><h3><a href="{% url 'control_edit' 'tickets' ticket.pk %}">{{ ticket.subject }}</a></h3><p>{{ ticket.body }}</p></article>{% endfor %}
+</div></section>{% endif %}
+{% endblock %}

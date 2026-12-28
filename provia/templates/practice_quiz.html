@@ -1,0 +1,32 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'practice_quiz' %} · {{ work.topic }} · PROVIA{% endblock %}
+{% block crumb %}<a href="{% url 'thesis' work.pk %}">{{ work.topic }}</a>{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{{ work.topic }}</h1></div>
+{% if results %}
+  <div class="section-head spread">
+    <h2>{% t 'quiz_score' %} {{ score }} / {{ total }}</h2>
+    <a href="{% url 'practice_quiz' work.pk %}" class="button secondary">{% t 'retry' %}</a>
+  </div>
+  <ol class="reader practice-results">
+  {% for item in results %}
+    <li class="card"><h3>{{ item.question }}</h3>
+      <p>{% if item.passed %}{% t 'quiz_correct' %}{% else %}{% t 'quiz_incorrect' %}{% endif %} · {{ item.answer }}</p>
+      <p>{{ item.explanation }}</p>
+    </li>
+  {% endfor %}
+  </ol>
+{% else %}
+  <form method="post" class="reader practice-quiz">
+    {% csrf_token %}
+    {% for field in form %}
+      <fieldset class="card">
+        <legend>{{ field.label }}</legend>
+        {{ field.errors }}
+        {{ field }}
+      </fieldset>
+    {% endfor %}
+    <div class="actions"><button class="button primary">{% t 'check_answers' %}</button></div>
+  </form>
+{% endif %}
+{% endblock %}

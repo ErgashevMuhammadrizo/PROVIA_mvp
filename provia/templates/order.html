@@ -1,0 +1,24 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'order' %} #{{ order.pk }} · PROVIA{% endblock %}
+{% block crumb %}<a href="{% url 'billing' %}">{% t 'billing' %}</a>{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t 'order' %} #{{ order.pk }}</h1></div>
+<section class="card form-stack narrow" data-order-poll="{% url 'order_status' order.pk %}" data-order-state="{{ order.status }}">
+  <div class="spread"><h2>{{ order.plan_name }}</h2><span class="status {{ order.status }}">{{ order.status|state:lang }}</span></div>
+  <strong class="price">{{ order.price|money }} <small>{% t 'currency' %}</small></strong>
+  {% if order.status == 'new' %}
+    {% if not demo %}<p>{% t 'order_hint' %}</p>{% endif %}
+    <p>{% t 'cycle_hint' %}</p>
+    <div class="actions">
+      {% if demo %}
+        <form method="post" action="{% url 'order_action' order.pk %}">{% csrf_token %}<button class="button primary" name="action" value="demo">{% t 'demo_order' %}</button></form>
+      {% else %}<a href="{{ bot_url }}" class="button primary" target="_blank" rel="noopener">{% t 'open_bot' %} ↗</a>{% endif %}
+      <form method="post" action="{% url 'order_action' order.pk %}">{% csrf_token %}<button class="button quiet" name="action" value="cancel">{% t 'cancel' %}</button></form>
+    </div>
+  {% elif order.status == 'review' %}
+    <p>{% t 'review_hint' %}</p>
+    <div>{% t 'deadline' %} · {{ deadline|date:"d.m.Y H:i" }}</div>
+  {% endif %}
+  {% if order.notes %}<div class="notice">{% t 'reason' %} · {{ order.notes }}</div>{% endif %}
+</section>
+{% endblock %}

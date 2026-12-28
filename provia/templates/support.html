@@ -1,0 +1,16 @@
+{% extends 'app.html' %}{% load provia_tags %}
+{% block title %}{% t 'support' %} · PROVIA{% endblock %}
+{% block crumb %}{% t 'support' %}{% endblock %}
+{% block panel %}
+<div class="section-head"><h1>{% t 'support' %}</h1></div>
+<form method="post" class="card form-stack narrow">{% csrf_token %}
+  <label>{% t 'topic_support' %}<input name="subject" maxlength="120" required value="{{ request.POST.subject }}"></label>
+  <label>{% t 'message' %}<textarea rows="6" name="body" maxlength="3000" required>{{ request.POST.body }}</textarea></label>
+  <div><button class="button primary">{% t 'send' %}</button></div>
+</form>
+{% for ticket in tickets %}
+<article class="card panel-section"><h3>{{ ticket.subject }}</h3><p class="preserve">{{ ticket.body }}</p>
+{% if ticket.reply %}<section class="notice"><strong>{% t 'reply' %}</strong><p class="preserve">{{ ticket.reply }}</p></section>{% endif %}
+</article>
+{% endfor %}
+{% endblock %}

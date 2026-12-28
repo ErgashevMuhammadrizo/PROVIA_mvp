@@ -1,0 +1,49 @@
+{% load provia_tags %}
+{% if work.content.demo %}<p class="notice">{% t 'demo_academic' %}</p>{% endif %}
+{% if essay %}
+<div class="reader">
+    <section class="card"><div class="spread"><h2>{% t 'introduction' %}</h2>{% if editable %}<a class="button secondary" href="{% url 'edit_project_block' work.pk 0 %}">{% t 'edit_section' %}</a>{% endif %}</div>{% include 'academic_paragraphs.html' with entries=work.content.introduction %}</section>
+    {% for section in work.content.sections %}
+        <section class="card"><div class="spread"><h2>{{ forloop.counter }}. {{ section.title }}</h2>{% if editable %}<a class="button secondary" href="{% url 'edit_project_block' work.pk forloop.counter %}">{% t 'edit_section' %}</a>{% endif %}</div>{% include 'academic_paragraphs.html' with entries=section.paragraphs %}</section>
+    {% endfor %}
+    <section class="card"><div class="spread"><h2>{% t 'conclusion' %}</h2>{% if editable %}<a class="button secondary" href="{% url 'edit_project_block' work.pk work.content.sections|length|add:1 %}">{% t 'edit_section' %}</a>{% endif %}</div>{% include 'academic_paragraphs.html' with entries=work.content.conclusion %}</section>
+</div>
+{% elif work.kind == 'presentation' %}
+<div class="slides-preview">
+{% for slide in work.content.slides %}
+    <article class="card slide-card"><span class="status">{{ forloop.counter|stringformat:'02d' }}</span><h2>{{ slide.title }}</h2>
+        {% if editable %}<a class="button secondary" href="{% url 'edit_project_block' work.pk forloop.counter0 %}">{% t 'edit_section' %}</a>{% endif %}
+        <ul>{% for item in slide.bullets %}<li>{{ item.text }}{% for id in item.refs %} <a href="#source-{{ id }}">[{{ id }}]</a>{% endfor %}</li>{% endfor %}</ul>
+    </article>
+{% endfor %}
+</div>
+{% elif work.kind == 'quiz' %}
+<div class="reader">
+{% for question in work.content.questions %}
+    <article class="card"><h2>{{ forloop.counter }}. {{ question.question }}</h2>
+        <ol type="A">{% for option in question.options %}<li>{{ option }}</li>{% endfor %}</ol>
+        <details><summary>{% t 'show_answer' %}</summary><p><strong>{{ question.options|answer_at:question.correct }}</strong></p><p>{{ question.explanation }}{% for id in question.refs %} <a href="#source-{{ id }}">[{{ id }}]</a>{% endfor %}</p></details>
+    </article>
+{% endfor %}
+</div>
+{% elif work.kind == 'crossword' %}
+<section class="card crossword-panel" data-crossword>
+    <div class="crossword-scroll"><table class="crossword-grid" aria-label="{% t 'crossword' %}">
+    {% for row in work.content.grid %}<tr>{% for cell in row %}
+    {% if cell %}<td>{% if cell.number %}<small>{{ cell.number }}</small>{% endif %}<input {% if not editable %}value="{{ cell.letter }}" readonly {% endif %}maxlength="1" autocomplete="off" data-letter="{{ cell.letter }}" aria-label="{% t 'row_label' %} {{ forloop.parentloop.counter }}, {% t 'column_label' %} {{ forloop.counter }}"></td>
+    {% else %}<td class="crossword-block"></td>{% endif %}
+    {% endfor %}</tr>{% endfor %}
+    </table></div>
+    <div class="actions" {% if not editable %}hidden{% endif %}><button class="button secondary" type="button" data-crossword-check>{% t 'check_answers' %}</button><span role="status" data-crossword-result></span></div>
+    <div class="crossword-clues">
+    {% for direction in 'across,down'|split_csv %}<div><h2>{% t direction %}</h2><ul>
+    {% for clue in work.content.clues %}{% if clue.direction == direction %}<li><b>{{ clue.number }}.</b> {{ clue.clue }} ({{ clue.length }})</li>{% endif %}{% endfor %}</ul></div>{% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="card panel-section sources-panel">
+    <div class="spread"><h2>{% t 'references' %}</h2><a class="button secondary" href="https://antiplag.uz/" target="_blank" rel="noopener noreferrer">{% t 'open_antiplag' %} ↗</a></div>
+    <p>{% t 'source_review' %}</p>
+    <ol>{% for source in work.content.sources %}<li id="source-{{ forloop.counter }}"><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a> <small>{{ source.origin }}</small></li>{% endfor %}</ol>
+</section>

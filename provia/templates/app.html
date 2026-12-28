@@ -1,0 +1,57 @@
+{% extends 'base.html' %}{% load provia_tags %}
+{% block body_class %}studio{% endblock %}
+{% block chrome %}
+<div class="app-shell">
+  <aside class="sidebar" id="side-menu">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">P</span> PROVIA<span class="brand-dot">.</span></a>
+    {% if not user.is_superuser %}<p class="panel-name">{% if user.role == 'teacher' %}{% t 'teacher_panel' %}{% else %}{% t 'student_panel' %}{% endif %}</p>{% endif %}
+    <nav class="side-nav">
+      {% block navigation %}
+      <a {% if request.resolver_match.url_name == 'workspace' %}aria-current="page"{% endif %} href="{% url 'workspace' %}"><i aria-hidden="true">⌂</i>{% t 'home' %}</a>
+      <a {% if request.resolver_match.url_name == 'new' or request.resolver_match.url_name == 'new_kind' %}aria-current="page"{% endif %} href="{% url 'new' %}"><i aria-hidden="true">＋</i>{% if user.role == 'teacher' %}{% t 'new_lesson' %}{% else %}{% t 'new' %}{% endif %}</a>
+      <a {% if request.resolver_match.url_name == 'works' %}aria-current="page"{% endif %} href="{% url 'works' %}"><i aria-hidden="true">▤</i>{% if user.role == 'teacher' %}{% t 'my_materials' %}{% else %}{% t 'works' %}{% endif %}</a>
+      <a {% if request.resolver_match.url_name == 'workspace_sources' %}aria-current="page"{% endif %} href="{% url 'workspace_sources' %}"><i aria-hidden="true">≡</i>{% t 'source_library' %}</a>
+      <a {% if request.resolver_match.url_name == 'workspace_quality' %}aria-current="page"{% endif %} href="{% url 'workspace_quality' %}"><i aria-hidden="true">✓</i>{% t 'quality' %}</a>
+      <a {% if request.resolver_match.url_name == 'billing' %}aria-current="page"{% endif %} href="{% url 'billing' %}"><i aria-hidden="true">▱</i>{% t 'billing' %}</a>
+      <a {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %} href="{% url 'profile' %}"><i aria-hidden="true">◎</i>{% t 'account' %}</a>
+      <a {% if request.resolver_match.url_name == 'support' %}aria-current="page"{% endif %} href="{% url 'support' %}"><i aria-hidden="true">?</i>{% t 'support' %}</a>
+      {% if user.is_superuser %}<a href="{% url 'control' %}"><i aria-hidden="true">⚙</i>{% t 'admin' %}</a>{% endif %}
+      {% endblock %}
+    </nav>
+    <div class="side-bottom">
+      {% block side_bottom %}<a class="side-plan" href="{% url 'plans' %}"><span aria-hidden="true">✦</span> {% t 'plans' %} <span aria-hidden="true">↗</span></a>{% endblock %}
+      <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit" class="button quiet">↪ {% t 'logout' %}</button></form>
+    </div>
+  </aside>
+  <div class="workarea">
+    <header class="app-bar">
+      <button class="button quiet menu-button" type="button" data-menu="side-menu" aria-controls="side-menu" aria-expanded="false">{% t 'menu' %}</button>
+      <div class="crumb">{% block crumb %}{% t 'home' %}{% endblock %}</div>
+      <div class="header-actions">
+        {% if not user.is_superuser %}<button type="button" class="button quiet command-trigger" data-open-command aria-haspopup="dialog">{% t 'search' %}<kbd>Ctrl K</kbd></button>{% endif %}
+        {% include 'language.html' %}<a class="avatar" aria-label="{% t 'account' %}" href="{% url 'profile' %}">{{ user.first_name|default:user.username|first|upper }}</a></div>
+    </header>
+    <main class="app-content">
+      {% include 'messages.html' %}
+      {% if user.demo %}<div class="notice demo-banner">{% t 'demo_note' %}</div>{% endif %}
+      {% block panel %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% if not user.is_superuser %}
+<dialog data-command-palette class="command-palette" aria-labelledby="command-title">
+  <div class="spread">
+    <h2 id="command-title">{% t 'search_workspace' %}</h2>
+    <form method="dialog"><button class="button quiet" aria-label="{% t 'close_dialog' %}">×</button></form>
+  </div>
+  <form action="{% url 'works' %}" method="get" class="actions">
+    <input name="q" type="search" maxlength="100" aria-label="{% t 'search_projects' %}" placeholder="{% t 'search_projects' %}">
+    <button class="button primary">{% t 'search' %}</button>
+  </form>
+  <nav class="command-links">
+    <a href="{% url 'new' %}">{% t 'new' %} →</a>
+    <a href="{% url 'workspace_sources' %}">{% t 'source_library' %} →</a>
+  </nav>
+</dialog>
+{% endif %}
+{% endblock %}
