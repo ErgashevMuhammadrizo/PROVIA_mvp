@@ -11,5 +11,6 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && chown provia:provia /app/staticfiles /app/private_media
 COPY manage.py .
 COPY provia ./provia
+RUN DEBUG=1 python manage.py collectstatic --noinput
 USER provia
 CMD ["gunicorn", "provia.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--access-logfile", "-"]
